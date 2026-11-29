@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#DB0007" />
+  <title>Almanaque Gunner 2027 · Arsenal FC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #DB0007;
+      --red-deep: #9E0005;
+      --red-tint: rgba(219, 0, 7, 0.12);
+      --red-border: rgba(219, 0, 7, 0.42);
+      --cream: #F3EFE6;
+      --brass: #C5A059;
+      --brass-tint: rgba(197, 160, 89, 0.12);
+      --brass-border: rgba(197, 160, 89, 0.36);
+      --navy: #0B2545;
+      --bg: #0C0D0F;
+      --surface: #141519;
+      --surface-2: #1B1D23;
+      --surface-3: #22252D;
+      --line: #262932;
+      --line-strong: #353945;
+      --text: #F4F4F5;
+      --text-soft: #D4D4D8;
+      --muted: #8E929F;
+      --green: #16A34A;
+      --green-tint: rgba(22, 163, 74, 0.14);
+      --green-border: rgba(22, 163, 74, 0.45);
+      --err: #E11D48;
+      --err-tint: rgba(225, 29, 72, 0.14);
+      --font-display: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 14px
+        );
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 52px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 16px 16px 36px;
+    }
+
+    /* Editorial Matchday Masthead */
+    .masthead {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--red);
+      border-radius: 6px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--red-deep) 100%);
+      color: #FFFFFF;
+    }
+
+    .club-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .cannon-badge {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0E0F12;
+      border: 1.5px solid var(--brass);
+      border-radius: 4px;
+    }
+
+    .masthead-titles {
+      min-width: 0;
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 1px;
+    }
+
+    .masthead-titles h1 {
+      font-family: var(--font-display);
+      font-size: 1.52rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.02;
+      color: #FFFFFF;
+    }
+
+    .edition-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      background: rgba(12, 13, 15, 0.55);
+      border: 1px solid rgba(243, 239, 230, 0.35);
+      padding: 5px 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      text-align: right;
+      line-height: 1.25;
+    }
+
+    .edition-stamp span {
+      display: block;
+      font-size: 0.58rem;
+      color: var(--brass);
+      font-weight: 500;
+    }
+
+    /* Scoreboard Telemetry Strip */
+    .telemetry-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .telemetry-cell {
+      padding: 10px 12px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .telemetry-cell:last-child {
+      border-right: none;
+    }
+
+    .telemetry-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+    }
+
+    .telemetry-val {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .telemetry-val.brass { color: var(--brass); }
+    .telemetry-val.red { color: #FF4248; }
+
+    /* Supporter Carnet / Rank Strip */
+    .supporter-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+    }
+
+    .tier-emblem {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      border: 1px solid var(--brass-border);
+      border-radius: 4px;
+    }
+
+    .tier-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tier-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .tier-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--brass);
+    }
+
+    .tier-next {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .tier-name {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--cream);
+      line-height: 1.15;
+    }
+
+    .tier-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--bg);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), var(--brass));
+      transition: width 0.35s ease;
+    }
+
+    /* Pre-2027 Kickoff Scoreboard */
+    .kickoff-box {
+      background: var(--surface);
+      border: 1px solid var(--brass-border);
+      border-left: 4px solid var(--brass);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .kickoff-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .kickoff-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brass);
+    }
+
+    .kickoff-tag {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--brass-tint);
+      border: 1px solid var(--brass-border);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .kickoff-desc {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+
+    .scoreboard-clock {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .clock-unit {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .clock-num {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.15;
+    }
+
+    .clock-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    /* Segmented View Switcher */
+    .view-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 8px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .view-tab:hover:not(.active) {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .view-tab.active {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    /* Day Navigation Bar */
+    .day-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--line-strong);
+      background: var(--surface-2);
+      color: #FFFFFF;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .today-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--red-border);
+      color: #FF5A5F;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .today-btn:hover {
+      background: var(--red-tint);
+    }
+
+    /* Matchday Programme Ticket Card */
+    .programme-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--red);
+      border-radius: 6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      animation: cardReveal 0.22s ease-out;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ticket-stub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px dashed var(--line-strong);
+      position: relative;
+    }
+
+    .ticket-stub::before,
+    .ticket-stub::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      width: 11px;
+      height: 11px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+    }
+
+    .ticket-stub::before { left: -6px; }
+    .ticket-stub::after { right: -6px; }
+
+    .ticket-date {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ticket-serial {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--brass);
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    .card-content {
+      padding: 20px 18px 22px;
+    }
+
+    /* Category Badges */
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+
+    .cat-trivia {
+      background: var(--red-tint);
+      color: #FF6B70;
+      border: 1px solid var(--red-border);
+    }
+
+    .cat-efemeride {
+      background: var(--brass-tint);
+      color: var(--brass);
+      border: 1px solid var(--brass-border);
+    }
+
+    .cat-quien {
+      background: rgba(56, 189, 248, 0.11);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+
+    .cat-frase {
+      background: rgba(243, 239, 230, 0.08);
+      color: var(--cream);
+      border: 1px solid rgba(243, 239, 230, 0.25);
+    }
+
+    .cat-curiosidad {
+      background: rgba(167, 139, 250, 0.11);
+      color: #C4B5FD;
+      border: 1px solid rgba(167, 139, 250, 0.32);
+    }
+
+    .editorial-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.28;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .editorial-body {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      line-height: 1.68;
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      background: var(--surface-2);
+      border-left: 3px solid var(--brass);
+      padding: 16px 16px 14px;
+      margin: 4px 0 16px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .pull-quote-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #FFFFFF;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .pull-quote-author {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--brass);
+    }
+
+    /* Trivia Options */
+    .trivia-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .trivia-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .trivia-opt:hover:not(:disabled) {
+      border-color: var(--brass);
+      background: var(--surface-3);
+    }
+
+    .trivia-key {
+      font-family: var(--font-mono);
+      width: 26px;
+      height: 26px;
+      border-radius: 3px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.76rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .trivia-opt.correct {
+      background: var(--green-tint);
+      border-color: var(--green);
+      color: #ECFDF5;
+    }
+
+    .trivia-opt.correct .trivia-key {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052E16;
+    }
+
+    .trivia-opt.wrong {
+      background: var(--err-tint);
+      border-color: var(--err);
+      color: #FFE4E6;
+    }
+
+    .trivia-opt.wrong .trivia-key {
+      background: var(--err);
+      border-color: var(--err);
+      color: #FFFFFF;
+    }
+
+    .match-verdict {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .match-verdict.win {
+      background: var(--green-tint);
+      border-left: 3px solid var(--green);
+      color: #DCFCE7;
+    }
+
+    .match-verdict.miss {
+      background: var(--brass-tint);
+      border-left: 3px solid var(--brass);
+      color: #FEF3C7;
+    }
+
+    .verdict-head {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Scouting Dossier (Who Am I) */
+    .dossier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 14px 0;
+    }
+
+    .dossier-clue {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-left: 3px solid #38BDF8;
+      border-radius: 4px;
+      padding: 11px 14px;
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .dossier-clue-tag {
+      font-family: var(--font-mono);
+      color: #7DD3FC;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .dossier-sealed {
+      background: var(--bg);
+      border: 1px dashed var(--line-strong);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .guess-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .guess-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .guess-input:focus {
+      border-color: var(--brass);
+    }
+
+    .guess-input::placeholder {
+      color: var(--muted);
+    }
+
+    .player-revealed {
+      margin-top: 14px;
+      padding: 15px 16px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, rgba(219, 0, 7, 0.18), rgba(197, 160, 89, 0.14));
+      border: 1px solid var(--brass);
+    }
+
+    .player-revealed-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--brass);
+      margin-bottom: 3px;
+    }
+
+    .player-revealed h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    /* Card Action Footer */
+    .card-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn-red {
+      flex: 1;
+      min-width: 150px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--red);
+      color: #FFFFFF;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-red:hover {
+      background: var(--red-deep);
+    }
+
+    .btn-red.completed {
+      background: var(--green-tint);
+      color: #4ADE80;
+      border: 1px solid var(--green-border);
+      cursor: default;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface-2);
+      color: var(--text-soft);
+      border: 1px solid var(--line-strong);
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cream);
+      color: #FFFFFF;
+    }
+
+    /* Locked Card */
+    .locked-panel {
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .locked-emblem {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brass);
+    }
+
+    .locked-panel h2 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .locked-panel p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      max-width: 330px;
+      margin: 0 auto 18px;
+    }
+
+    /* Calendar Archive */
+    .archive-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--red);
+      border-radius: 6px;
+      padding: 16px;
+      animation: cardReveal 0.22s ease-out;
+    }
+
+    .month-bar {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: none;
+    }
+
+    .month-bar::-webkit-scrollbar { display: none; }
+
+    .month-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .month-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 9px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      border-color: var(--brass);
+      color: var(--brass);
+      background: var(--brass-tint);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .cal-cell:hover {
+      border-color: var(--line-strong);
+    }
+
+    .cal-cell.locked {
+      opacity: 0.36;
+      background: var(--bg);
+    }
+
+    .cal-cell.completed {
+      border-color: var(--green-border);
+      background: var(--green-tint);
+      color: #86EFAC;
+    }
+
+    .cal-cell.today {
+      border: 1.5px solid var(--red);
+      box-shadow: inset 0 0 0 1px var(--red);
+    }
+
+    .cal-cell.dimmed {
+      opacity: 0.14;
+    }
+
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      margin-top: 3px;
+    }
+
+    .dot-trivia { background: #FF5A5F; }
+    .dot-efemeride { background: var(--brass); }
+    .dot-quien { background: #38BDF8; }
+    .dot-frase { background: var(--cream); }
+    .dot-curiosidad { background: #A78BFA; }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .latin-motto {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--brass);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .footer-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .preview-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .preview-btn.active {
+      border-color: var(--brass);
+      color: var(--brass);
+      background: var(--brass-tint);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--surface-3);
+      color: var(--cream);
+      border: 1px solid var(--brass);
+      padding: 9px 16px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 99;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Matchday Programme Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="club-lockup">
+          <div class="cannon-badge" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <path d="M7 17.5H23.5L26 16V19.5L23.5 18.5H7V17.5Z" fill="#C5A059"/>
+              <rect x="8" y="15.5" width="14" height="4" rx="1" fill="#F3EFE6"/>
+              <circle cx="12.5" cy="20.5" r="4" fill="#0E0F12" stroke="#C5A059" stroke-width="1.8"/>
+              <circle cx="12.5" cy="20.5" r="1.2" fill="#C5A059"/>
+              <path d="M16.5 19.5L21 23.5H18.5L15 20.2" fill="#C5A059"/>
+              <line x1="6" y1="24.5" x2="26" y2="24.5" stroke="#DB0007" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="masthead-titles">
+            <div class="masthead-kicker">North London · Est. 1886</div>
+            <h1>Almanaque Gunner</h1>
+          </div>
+        </div>
+        <div class="edition-stamp">
+          <span>EDICIÓN</span>
+          2027
+        </div>
+      </div>
+
+      <!-- Scoreboard Telemetry -->
+      <div class="telemetry-bar" aria-label="Estadísticas de temporada">
+        <div class="telemetry-cell">
+          <span class="telemetry-lbl">Puntos</span>
+          <span class="telemetry-val brass" id="statPoints">0</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-lbl">Racha</span>
+          <span class="telemetry-val red" id="statStreak">0 DÍAS</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-lbl">Tarjetas</span>
+          <span class="telemetry-val" id="statDone">0/365</span>
+        </div>
+      </div>
+
+      <!-- Supporter Tier Strip -->
+      <div class="supporter-card">
+        <div class="tier-emblem" id="tierEmblem" aria-hidden="true"></div>
+        <div class="tier-details">
+          <div class="tier-top">
+            <span class="tier-kicker" id="tierLevel">Nivel I · Carnet Gunner</span>
+            <span class="tier-next" id="tierNext">Siguiente: 220 pts</span>
+          </div>
+          <div class="tier-name" id="tierName">Canterano de Hale End</div>
+          <div class="tier-sub" id="tierSub">Dando los primeros toques en la academia</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="tierProgress" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pre-2027 Kickoff Countdown -->
+    <section class="kickoff-box" id="preBanner" style="display:none;">
+      <div class="kickoff-head">
+        <span class="kickoff-title">Cuenta atrás · Kickoff 2027</span>
+        <span class="kickoff-tag">01 ENE 2027</span>
+      </div>
+      <p class="kickoff-desc">Tu pase anual arranca el 1 de enero de 2027. Cada día al escanear tu tarjeta se desbloqueará una nueva página de historia gunner.</p>
+      <div class="scoreboard-clock">
+        <div class="clock-unit"><div class="clock-num" id="cdDays">00</div><div class="clock-lbl">Días</div></div>
+        <div class="clock-unit"><div class="clock-num" id="cdHours">00</div><div class="clock-lbl">Horas</div></div>
+        <div class="clock-unit"><div class="clock-num" id="cdMins">00</div><div class="clock-lbl">Min</div></div>
+        <div class="clock-unit"><div class="clock-num" id="cdSecs">00</div><div class="clock-lbl">Seg</div></div>
+      </div>
+      <button class="btn-outline" id="btnPrePreview" type="button">Activar vista previa para probar</button>
+    </section>
+
+    <!-- View Tabs -->
+    <nav class="view-tabs" aria-label="Navegación principal">
+      <button class="view-tab active" id="tabDaily" type="button">Tarjeta del Día</button>
+      <button class="view-tab" id="tabArchive" type="button">Archivo 2027</button>
+    </nav>
+
+    <!-- View 1: Daily Card -->
+    <main id="viewDaily">
+      <div class="day-controls">
+        <button class="nav-btn" id="btnPrev" type="button">← Anterior</button>
+        <button class="today-btn" id="btnToday" type="button">Jornada Actual</button>
+        <button class="nav-btn" id="btnNext" type="button">Siguiente →</button>
+      </div>
+
+      <article class="programme-card" id="cardContainer"></article>
+    </main>
+
+    <!-- View 2: Calendar Archive -->
+    <section id="viewArchive" class="archive-box" style="display:none;">
+      <div class="month-bar" id="monthScroller"></div>
+      <div class="filter-bar" id="filterRow">
+        <button class="filter-btn active" data-filter="all" type="button">Todos</button>
+        <button class="filter-btn" data-filter="trivia" type="button">Trivia</button>
+        <button class="filter-btn" data-filter="efemeride" type="button">Efemérides</button>
+        <button class="filter-btn" data-filter="quien" type="button">¿Quién soy?</button>
+        <button class="filter-btn" data-filter="frase" type="button">Frases / Datos</button>
+      </div>
+      <div class="calendar-grid" id="daysGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="latin-motto">«Victoria Concordia Crescit»</div>
+      <div class="footer-note">Escanea tu tarjeta cada día para desbloquear un nuevo capítulo del Arsenal.</div>
+      <button class="preview-btn" id="btnTogglePreview" type="button">Vista previa: Desactivada</button>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DAYS_DATA = [{"d":"01-01","t":"frase","tag":"Frase · Arsène Wenger","title":"Caviar o salchichas","quote":"Si comes caviar todos los días, es difícil volver a las salchichas.","author":"Arsène Wenger","body":"Reflexión del técnico francés sobre el altísimo listón futbolístico y de exigencia estética que había instaurado en el club.","iso":"2027-01-01","dayNum":1},{"d":"02-01","t":"trivia","tag":"Trivia Gunner","q":"¿En qué barrio del sureste de Londres se fundó originalmente el club en 1886 bajo el nombre de Dial Square?","opts":["Woolwich","Islington","Hackney"],"ans":0,"exp":"Woolwich — lo fundaron trabajadores de la fábrica de armamento Royal Arsenal.","iso":"2027-01-02","dayNum":2},{"d":"03-01","t":"quien","tag":"¿Quién soy?","clues":["Soy un defensa central alemán apodado «BFG» por la afición.","Medía 1,98 m, fui capitán del primer equipo y gané tres FA Cups (2014, 2015 y 2017).","Tras retirarme en 2018, pasé a dirigir la academia del Arsenal en Hale End."],"ans":"Per Mertesacker","iso":"2027-01-03","dayNum":3},{"d":"04-01","t":"curiosidad","tag":"Curiosidad · Highbury","title":"Un tapete estrecho y vertiginoso","body":"El antiguo estadio de Highbury tenía uno de los terrenos de juego más estrechos del fútbol inglés: apenas 100 metros de largo por 67 de ancho, lo que obligaba al equipo a dominar el juego rápido al primer toque en espacios reducidos.","iso":"2027-01-04","dayNum":4},{"d":"05-01","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador posee el récord absoluto de goles oficiales en la historia del Arsenal con 228 tantos?","opts":["Ian Wright","Thierry Henry","Cliff Bastin"],"ans":1,"exp":"Thierry Henry — superó los 185 goles de Ian Wright en octubre de 2005 ante el Sparta de Praga.","iso":"2027-01-05","dayNum":5},{"d":"06-01","t":"quien","tag":"¿Quién soy?","clues":["Llegué al Arsenal en 1995 procedente del Inter de Milán y rechacé viajar en avión durante toda mi carrera en Londres.","Marqué un gol inolvidable ante el Newcastle en 2002 girando sobre el balón de espaldas al defensa.","Tengo una estatua de bronce fuera del Emirates Stadium reproduciendo mi control aéreo."],"ans":"Dennis Bergkamp","iso":"2027-01-06","dayNum":6},{"d":"07-01","t":"frase","tag":"Frase · Mikel Arteta","title":"El peso del escudo","quote":"Cuando entro en el vestuario y veo el escudo, siento la responsabilidad de devolver a este club al lugar donde merece estar.","author":"Mikel Arteta","body":"Palabras de Mikel Arteta al asumir el banquillo del Arsenal en diciembre de 2019.","iso":"2027-01-07","dayNum":7},{"d":"08-01","t":"trivia","tag":"Trivia Gunner","q":"¿Cuántos partidos consecutivos de liga permaneció invicto el Arsenal entre mayo de 2003 y octubre de 2004?","opts":["44","49","52"],"ans":1,"exp":"49 partidos — una racha histórica de 36 victorias y 13 empates que terminó en Old Trafford.","iso":"2027-01-08","dayNum":8},{"d":"09-01","t":"efemeride","tag":"Efeméride · 9 de enero de 2012","title":"El regreso soñado de Thierry Henry","body":"Tras volver cedido desde los New York Red Bulls, Thierry Henry entró desde el banquillo en la tercera ronda de la FA Cup ante el Leeds United y marcó el gol de la victoria (1-0), desatando la locura en el Emirates Stadium.","iso":"2027-01-09","dayNum":9},{"d":"10-01","t":"curiosidad","tag":"Curiosidad · Emirates","title":"De 38.419 a 60.000 gargantas","body":"Cuando se inauguró el Emirates Stadium en 2006, su capacidad inicial rondaba los 60.000 espectadores, más del doble que los 38.419 asientos que tenía Highbury en su última temporada.","iso":"2027-01-10","dayNum":10},{"d":"11-01","t":"quien","tag":"¿Quién soy?","clues":["Llegué al Arsenal con 16 años desde la cantera del FC Barcelona en 2003.","Me convertí en el goleador más joven de la historia del club en aquel momento y en capitán con solo 21 años.","Lucí el dorsal 4 antes de regresar al Camp Nou en 2011."],"ans":"Cesc Fàbregas","iso":"2027-01-11","dayNum":11},{"d":"12-01","t":"trivia","tag":"Trivia Gunner","q":"¿Por qué las mangas de la camiseta titular del Arsenal son tradicionalmente blancas desde 1933?","opts":["Por iniciativa del técnico Herbert Chapman","Por un error de tintado de la fábrica","En homenaje a la selección inglesa"],"ans":0,"exp":"Herbert Chapman las introdujo en 1933 para que los jugadores distinguieran mejor a sus compañeros en el campo.","iso":"2027-01-12","dayNum":12},{"d":"13-01","t":"frase","tag":"Frase · Arsène Wenger","title":"Alimentar la confianza","quote":"Un equipo de fútbol es como una mujer hermosa: cuando no se lo dices, se olvida de que es hermosa.","author":"Arsène Wenger","body":"El técnico alsaciano defendiendo la importancia de reforzar constantemente la confianza y autoestima de sus futbolistas.","iso":"2027-01-13","dayNum":13},{"d":"14-01","t":"efemeride","tag":"Efeméride · 14 de enero de 1999","title":"Nacimiento de Declan Rice","body":"El centrocampista inglés, fichaje más caro en la historia del club al llegar en 2023 procedente del West Ham United, se consolidó de inmediato como el ancla del mediocampo de Mikel Arteta.","iso":"2027-01-14","dayNum":14},{"d":"15-01","t":"quien","tag":"¿Quién soy?","clues":["Llegué en enero de 2004 procedente del Sevilla como el fichaje más caro del Arsenal hasta esa fecha.","Formé parte de la plantilla de los Invencibles y marqué un doblete inolvidable ante el Chelsea en la FA Cup.","Mi primer apellido compartía nombre con la realeza española."],"ans":"José Antonio Reyes","iso":"2027-01-15","dayNum":15},{"d":"16-01","t":"efemeride","tag":"Efeméride · 16 de enero de 1988","title":"Nacimiento de Nicklas Bendtner","body":"El delantero danés formado en la cantera gunner es recordado por su gol de cabeza nada más entrar al campo en un derbi ante el Tottenham y por su hat-trick europeo ante el Oporto en 2010.","iso":"2027-01-16","dayNum":16},{"d":"17-01","t":"curiosidad","tag":"Curiosidad · Highbury","title":"La historia del Clock End","body":"La famosa grada Clock End de Highbury recibió su nombre por un enorme reloj instalado en 1930 por orden de Herbert Chapman; cuando se demolió el estadio en 2006, el reloj original fue trasladado al exterior del Emirates Stadium.","iso":"2027-01-17","dayNum":17},{"d":"18-01","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador del Arsenal ganó el premio al Jugador del Año de la PFA en las temporadas 2002-03 y 2003-04?","opts":["Patrick Vieira","Thierry Henry","Robert Pirès"],"ans":1,"exp":"Thierry Henry — fue el primer futbolista en ganar el galardón dos años consecutivos.","iso":"2027-01-18","dayNum":18},{"d":"19-01","t":"frase","tag":"Frase · Mikel Arteta","title":"Controlar lo controlable","quote":"No puedes controlar el resultado, pero sí puedes controlar cada acción, cada duelo y cada segundo de tu actitud.","author":"Mikel Arteta","body":"Uno de los mantras competitivos que Mikel Arteta inculcó en el vestuario gunner.","iso":"2027-01-19","dayNum":19},{"d":"20-01","t":"quien","tag":"¿Quién soy?","clues":["Soy un extremo izquierdo francés famoso por mi bigote fino, mi elegancia con balón y mi dorsal número 7.","Fui nombrado Futbolista del Año por la prensa inglesa en 2002 tras ganar el doblete.","En la entrega del trofeo de los Invencibles en 2004, mis compañeros me hicieron una reverencia sobre el césped."],"ans":"Robert Pirès","iso":"2027-01-20","dayNum":20},{"d":"21-01","t":"trivia","tag":"Trivia Gunner","q":"¿Cuál es el apodo histórico más famoso del Arsenal y de sus aficionados?","opts":["The Irons","The Gunners","The Foxes"],"ans":1,"exp":"The Gunners, heredado de los trabajadores de la fábrica de artillería Royal Arsenal.","iso":"2027-01-21","dayNum":21},{"d":"22-01","t":"curiosidad","tag":"Curiosidad · Highbury","title":"Joya arquitectónica Art Déco","body":"Las fachadas Art Déco de las gradas East Stand y West Stand de Highbury estaban catalogadas como monumentos protegidos en Reino Unido, por lo que al reconvertir el estadio en viviendas (Highbury Square) tuvieron que conservarse intactas.","iso":"2027-01-22","dayNum":22},{"d":"23-01","t":"frase","tag":"Frase · Arsène Wenger","title":"Saber esperar","quote":"La mayor cualidad de un entrenador es saber esperar y dar confianza cuando todos los demás dudan.","author":"Arsène Wenger","body":"Filosofía formativa de Wenger con los talentos jóvenes.","iso":"2027-01-23","dayNum":23},{"d":"24-01","t":"quien","tag":"¿Quién soy?","clues":["Fui el portero titular de toda la temporada invicta 2003-04 en la Premier League.","Soy alemán, llegué desde el Borussia Dortmund para relevar a David Seaman y tenía un carácter volcánico.","Fui expulsado en la final de la Champions League de París en 2006 a los 18 minutos de partido."],"ans":"Jens Lehmann","iso":"2027-01-24","dayNum":24},{"d":"25-01","t":"trivia","tag":"Trivia Gunner","q":"¿Qué entrenador dirigió al Arsenal durante 22 años consecutivos, entre 1996 y 2018?","opts":["George Graham","Arsène Wenger","Unai Emery"],"ans":1,"exp":"Arsène Wenger — dirigió 1.235 partidos oficiales con el club.","iso":"2027-01-25","dayNum":25},{"d":"26-01","t":"curiosidad","tag":"Curiosidad · Emirates","title":"Sol artificial para un césped perfecto","body":"El césped del Emirates Stadium cuenta con un sistema de calefacción subterránea y lámparas UV móviles que simulan la luz solar para mantener la hierba en estado óptimo incluso en pleno invierno londinense.","iso":"2027-01-26","dayNum":26},{"d":"27-01","t":"efemeride","tag":"Efeméride · 27 de enero de 2021","title":"Llegada de Martin Ødegaard","body":"El centrocampista noruego aterrizó inicialmente cedido por el Real Madrid; su impacto fue tan inmediato que el club lo fichó en propiedad ese verano y acabó nombrándolo primer capitán.","iso":"2027-01-27","dayNum":27},{"d":"28-01","t":"quien","tag":"¿Quién soy?","clues":["Jugué toda mi carrera profesional en el Arsenal (1983–2002) disputando 669 partidos oficiales.","Fui capitán en tres décadas distintas y levanté cuatro títulos de liga con tres entrenadores diferentes.","Me apodaban «Mr. Arsenal» y tengo una estatua celebrando con los brazos abiertos fuera del Emirates."],"ans":"Tony Adams","iso":"2027-01-28","dayNum":28},{"d":"29-01","t":"trivia","tag":"Trivia Gunner","q":"¿A qué club derrotó el Arsenal en la final de la Recopa de Europa de 1994 en Copenhague?","opts":["Parma","Sampdoria","Zaragoza"],"ans":0,"exp":"Parma — un gol de volea de Alan Smith dio el 1-0 definitivo a los hombres de George Graham.","iso":"2027-01-29","dayNum":29},{"d":"30-01","t":"frase","tag":"Frase · Arsène Wenger","title":"Gestionar el éxito","quote":"Cuando le das éxito a personas estúpidas, las haces más estúpidas todavía; cuando se lo das a personas inteligentes, las haces mejores.","author":"Arsène Wenger","body":"Reflexión de Wenger sobre la madurez mental en el vestuario.","iso":"2027-01-30","dayNum":30},{"d":"31-01","t":"efemeride","tag":"Efeméride · 31 de enero de 2018","title":"Fichaje de Pierre-Emerick Aubameyang","body":"El delantero gabonés llegó procedente del Borussia Dortmund en el cierre del mercado invernal; anotó 92 goles en 163 partidos con los Gunners y fue decisivo en la conquista de la FA Cup 2020.","iso":"2027-01-31","dayNum":31},{"d":"01-02","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador marcó el único gol del Arsenal en la final de la Champions League de 2006 ante el Barcelona?","opts":["Dennis Bergkamp","Robin van Persie","Sol Campbell"],"ans":2,"exp":"Sol Campbell — anotó de cabeza en el minuto 37 tras una falta botada por Thierry Henry.","iso":"2027-02-01","dayNum":32},{"d":"02-02","t":"efemeride","tag":"Efeméride · 2 de febrero de 2009","title":"Fichaje de Andrey Arshavin","body":"Tras unas negociaciones agónicas en pleno temporal de nieve en Londres, el atacante ruso llegó procedente del Zenit de San Petersburgo; meses después firmaría un póker histórico en Anfield.","iso":"2027-02-02","dayNum":33},{"d":"03-02","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Crystal Palace en 1991 y marqué un hat-trick en mi debut liguero ante el Southampton.","Fui el máximo goleador histórico del club durante ocho años hasta que Thierry Henry me superó en 2005.","Hoy soy uno de los comentaristas televisivos más apasionados y queridos por la afición gunner."],"ans":"Ian Wright","iso":"2027-02-03","dayNum":34},{"d":"04-02","t":"curiosidad","tag":"Curiosidad · Highbury","title":"El vestíbulo de mármol","body":"En el vestíbulo de mármol de la East Stand de Highbury descansaba un busto de bronce de Herbert Chapman, el revolucionario técnico que modernizó el fútbol inglés en los años 30 y que falleció repentinamente en 1934 siendo entrenador del club.","iso":"2027-02-04","dayNum":35},{"d":"05-02","t":"frase","tag":"Frase · Mikel Arteta","title":"La gasolina del Emirates","quote":"La conexión entre la grada y los jugadores es nuestra mayor gasolina; cuando el Emirates ruge, somos imparables.","author":"Mikel Arteta","body":"El técnico español destacando el vínculo recuperado entre equipo y afición.","iso":"2027-02-05","dayNum":36},{"d":"06-02","t":"trivia","tag":"Trivia Gunner","q":"¿Contra qué equipo marcó Andrey Arshavin cuatro goles en un mismo partido de Premier League en abril de 2009?","opts":["Manchester United","Liverpool","Chelsea"],"ans":1,"exp":"Liverpool — el encuentro en Anfield terminó con un espectacular 4-4.","iso":"2027-02-06","dayNum":37},{"d":"07-02","t":"quien","tag":"¿Quién soy?","clues":["Me formé en la academia de Hale End y debuté con el primer equipo en 2018 con apenas 17 años.","Empecé jugando como lateral izquierdo de emergencia bajo Unai Emery antes de adueñarme de la banda derecha.","Llevo el dorsal 7, soy fijo en la selección inglesa y me apodan «Starboy»."],"ans":"Bukayo Saka","iso":"2027-02-07","dayNum":38},{"d":"08-02","t":"curiosidad","tag":"Curiosidad · Escudo","title":"¿Hacia dónde apunta el cañón?","body":"El cañón del escudo del Arsenal apuntó hacia el este en sus primeras versiones, pero desde 1925 apunta mayoritariamente hacia el oeste (hacia la izquierda), aunque en el escudo moderno de 2002 volvió a mirar hacia la derecha.","iso":"2027-02-08","dayNum":39},{"d":"09-02","t":"trivia","tag":"Trivia Gunner","q":"¿Quién fue el capitán del Arsenal durante la temporada invicta 2003-04?","opts":["Tony Adams","Patrick Vieira","Sol Campbell"],"ans":1,"exp":"Patrick Vieira — heredó el brazalete tras la retirada de Tony Adams en 2002.","iso":"2027-02-09","dayNum":40},{"d":"10-02","t":"frase","tag":"Frase · Arsène Wenger","title":"Crear estrellas","quote":"No ficho superestrellas; prefiero crearlas.","author":"Arsène Wenger","body":"La célebre frase que resumió su filosofía de detectar talento joven y convertirlo en élite mundial.","iso":"2027-02-10","dayNum":41},{"d":"11-02","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Saint-Étienne en 2019, pero antes de debutar pasé tres cesiones en la Ligue 1 francesa.","Uso el dorsal 2 y formo una de las parejas de centrales más sólidas de Europa junto a Gabriel Magalhães.","Los aficionados cantan mi apellido al ritmo de la canción «Tequila»."],"ans":"William Saliba","iso":"2027-02-11","dayNum":42},{"d":"12-02","t":"trivia","tag":"Trivia Gunner","q":"¿En qué año se trasladó el Arsenal desde Woolwich (sur del Támesis) hasta Highbury (norte de Londres)?","opts":["1904","1913","1925"],"ans":1,"exp":"1913 — este traslado dio origen a la histórica rivalidad con el Tottenham Hotspur.","iso":"2027-02-12","dayNum":43},{"d":"13-02","t":"efemeride","tag":"Efeméride · 13 de febrero de 1956","title":"Nacimiento de Liam Brady","body":"Considerado uno de los futbolistas más técnicos que jamás pisaron Highbury, el mediapunta irlandés brilló en los años 70 y conquistó la FA Cup de 1979 antes de fichar por la Juventus.","iso":"2027-02-13","dayNum":44},{"d":"14-02","t":"curiosidad","tag":"Curiosidad · Trofeo de oro","title":"La Premier League de oro macizo","body":"El único club de la historia de la primera división inglesa que posee un trofeo de la Premier League fabricado en oro macizo es el Arsenal, entregado especialmente por la liga tras completar invictos los 38 partidos de la campaña 2003-04.","iso":"2027-02-14","dayNum":45},{"d":"15-02","t":"frase","tag":"Frase · Arsène Wenger","title":"Creer primero","quote":"Si no crees que puedes hacerlo, no tienes ninguna posibilidad de lograrlo.","author":"Arsène Wenger","body":"Convicción mental antes de las grandes noches europeas.","iso":"2027-02-15","dayNum":46},{"d":"16-02","t":"efemeride","tag":"Efeméride · 16 de febrero de 2011","title":"Noche mágica: Arsenal 2-1 FC Barcelona","body":"En la ida de octavos de la Champions League en el Emirates, los Gunners remontaron el gol inicial de David Villa en cinco minutos inolvidables con tantos de Robin van Persie sin ángulo y Andrey Arshavin.","iso":"2027-02-16","dayNum":47},{"d":"17-02","t":"quien","tag":"¿Quién soy?","clues":["Llegué del Villarreal en 2012 y enamoré al Emirates por mi capacidad para golpear el balón exactamente igual con ambas piernas.","Ejecuté un lanzamiento de falta directo con la pierna derecha y un córner con la izquierda en el mismo partido.","Marqué el gol de falta directa que inició la remontada ante el Hull City en la final de la FA Cup de 2014."],"ans":"Santi Cazorla","iso":"2027-02-17","dayNum":48},{"d":"18-02","t":"trivia","tag":"Trivia Gunner","q":"¿Cuál es el récord histórico de títulos de FA Cup del Arsenal, más que ningún otro club en Inglaterra?","opts":["12","14","16"],"ans":1,"exp":"14 títulos — conquistados entre 1930 y 2020.","iso":"2027-02-18","dayNum":49},{"d":"19-02","t":"curiosidad","tag":"Curiosidad · Emirates","title":"Ocho murales gigantes","body":"Alrededor del anillo exterior del Emirates Stadium lucen ocho grandes murales instalados en 2023 que rinden homenaje a leyendas, momentos históricos, la afición y el lema del club: «Victoria Concordia Crescit».","iso":"2027-02-19","dayNum":50},{"d":"20-02","t":"frase","tag":"Frase · Mikel Arteta","title":"Los pequeños detalles","quote":"En el fútbol, los pequeños detalles marcan la diferencia entre ser un buen equipo y ser un equipo campeón.","author":"Mikel Arteta","body":"Obsesión táctica por cada balón parado, presión y transición.","iso":"2027-02-20","dayNum":51},{"d":"21-02","t":"efemeride","tag":"Efeméride · 21 de febrero de 2006","title":"Conquista del Santiago Bernabéu (0-1)","body":"Con una cabalgada legendaria de Thierry Henry dejando atrás a varios defensas blancos, el Arsenal se convirtió en el primer equipo inglés de la historia en ganar en el estadio del Real Madrid.","iso":"2027-02-21","dayNum":52},{"d":"22-02","t":"quien","tag":"¿Quién soy?","clues":["Llegué al Arsenal procedente del Ituano brasileño en el verano de 2019.","Soy extremo izquierdo, llevo el dorsal 11 y destaco por mi velocidad explosiva y presión incansable.","Jürgen Klopp me definió públicamente como «el talento del siglo» tras enfrentarse a mí en Anfield."],"ans":"Gabriel Martinelli","iso":"2027-02-22","dayNum":53},{"d":"23-02","t":"trivia","tag":"Trivia Gunner","q":"¿Quién marcó el gol de la victoria del Arsenal en la final de la FA Cup de 2014 ante el Hull City en la prórroga?","opts":["Olivier Giroud","Aaron Ramsey","Mesut Özil"],"ans":1,"exp":"Aaron Ramsey — puso el 3-2 definitivo en Wembley para romper nueve años sin títulos.","iso":"2027-02-23","dayNum":54},{"d":"24-02","t":"curiosidad","tag":"Curiosidad · Highbury","title":"Inquilinos forzosos en White Hart Lane","body":"Durante la Segunda Guerra Mundial, Highbury sufrió daños por bombardeos en la grada North Bank y el Arsenal tuvo que disputar sus partidos como local en White Hart Lane, el estadio del Tottenham, hasta 1946.","iso":"2027-02-24","dayNum":55},{"d":"25-02","t":"efemeride","tag":"Efeméride · 25 de febrero de 1983","title":"Nacimiento de Eduardo da Silva","body":"El delantero croata-brasileño dejó un recuerdo imborrable por su definición exquisita y su emocionante regreso tras superar una gravísima lesión sufrida en Birmingham en 2008.","iso":"2027-02-25","dayNum":56},{"d":"26-02","t":"frase","tag":"Frase · Arsène Wenger","title":"Mirar siempre qué mejorar","quote":"Cuando miras a personas que han tenido éxito, ves que siempre se centran en lo que pueden mejorar, nunca en lo que ya han logrado.","author":"Arsène Wenger","body":"Reflexión sobre la mentalidad de crecimiento continuo.","iso":"2027-02-26","dayNum":57},{"d":"27-02","t":"quien","tag":"¿Quién soy?","clues":["Llegué al Arsenal procedente del Lille en septiembre de 2020 y debuté marcando un gol ante el Fulham.","Soy defensa central brasileño, zurdo y una auténtica amenaza aérea en cada saque de esquina.","Llevo el dorsal 6 y celebro mis goles tapándome la cara con ambas manos."],"ans":"Gabriel Magalhães","iso":"2027-02-27","dayNum":58},{"d":"28-02","t":"trivia","tag":"Trivia Gunner","q":"¿Qué dorsal lució Thierry Henry durante su primera y legendaria etapa en el Arsenal (1999–2007)?","opts":["9","10","14"],"ans":2,"exp":"14 — en su regreso cedido en 2012 llevó el 12 porque el 14 lo tenía Theo Walcott.","iso":"2027-02-28","dayNum":59},{"d":"01-03","t":"efemeride","tag":"Efeméride · 1 de marzo de 1989","title":"Nacimiento de Carlos Vela","body":"El talentoso atacante mexicano despuntó en la Copa de la Liga con el equipo joven de Arsène Wenger, dejando goles de vaselina inolvidables antes de triunfar en España y la MLS.","iso":"2027-03-01","dayNum":60},{"d":"02-03","t":"curiosidad","tag":"Curiosidad · Highbury","title":"Hombro con hombro en el túnel","body":"El famoso túnel de vestuarios de Highbury era de mármol y tan estrecho que los jugadores de ambos equipos estaban hombro con hombro antes de saltar al campo; una reproducción de esa pared se conserva hoy en el Emirates.","iso":"2027-03-02","dayNum":61},{"d":"03-03","t":"trivia","tag":"Trivia Gunner","q":"¿En qué año ganó el Arsenal su primera liga inglesa de la historia?","opts":["1931","1938","1953"],"ans":0,"exp":"1931 — bajo la dirección de Herbert Chapman, rompiendo el dominio de los clubes del norte de Inglaterra.","iso":"2027-03-03","dayNum":62},{"d":"04-03","t":"frase","tag":"Frase · Mikel Arteta","title":"Dejar un legado","quote":"No quiero jugadores que vengan aquí solo a jugar; quiero jugadores que vengan aquí a ganar y a dejar un legado.","author":"Mikel Arteta","body":"Exigencia máxima desde el primer día de entrenamiento.","iso":"2027-03-04","dayNum":63},{"d":"05-03","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Halmstad sueco en 1998 y debuté marcando ante el Manchester United.","Fui famoso por mi cresta teñida de rojo y por aparecer siempre en el área en los momentos decisivos.","Marqué en dos finales consecutivas de FA Cup (2001 y 2002) y fui pieza clave de los Invencibles."],"ans":"Freddie Ljungberg","iso":"2027-03-05","dayNum":64},{"d":"06-03","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador alemán llegó al Arsenal en el último día del mercado de verano de 2013 procedente del Real Madrid?","opts":["Lukas Podolski","Mesut Özil","Serge Gnabry"],"ans":1,"exp":"Mesut Özil — su fichaje por 42,5 millones de libras supuso entonces el récord del club.","iso":"2027-03-06","dayNum":65},{"d":"07-03","t":"efemeride","tag":"Efeméride · 7 de marzo de 1984","title":"Nacimiento de Mathieu Flamini","body":"El incansable mediocentro francés vivió dos etapas en el Arsenal (2004–2008 y 2013–2016), formando parte de los Invencibles y conquistando dos FA Cups.","iso":"2027-03-07","dayNum":66},{"d":"08-03","t":"curiosidad","tag":"Curiosidad · Emirates","title":"Una estación de metro propia","body":"El Emirates Stadium cuenta con una parada de metro cercana decorada con temática del club: la estación de Arsenal en la línea Piccadilly, rebautizada así en 1932 tras llamarse originalmente Gillespie Road.","iso":"2027-03-08","dayNum":67},{"d":"09-03","t":"frase","tag":"Frase · Arsène Wenger","title":"Fútbol como arte","quote":"El fútbol es un arte, igual que el baile; solo se hace bien cuando se practica con alegría.","author":"Arsène Wenger","body":"El ideario estético del denominado 'Wengerball'.","iso":"2027-03-09","dayNum":68},{"d":"10-03","t":"quien","tag":"¿Quién soy?","clues":["Llegué desde el FC Barcelona en 2014 y gané dos FA Cups (2015 y 2017) marcando en ambas finales en Wembley.","Llevé primero el dorsal 17 y luego el histórico número 7.","Soy chileno, máximo goleador histórico de mi selección y tuve dos perros muy famosos llamados Atom y Humber."],"ans":"Alexis Sánchez","iso":"2027-03-10","dayNum":69},{"d":"11-03","t":"trivia","tag":"Trivia Gunner","q":"¿Cuál fue el resultado del histórico partido en Anfield en mayo de 1989 que dio la liga al Arsenal en el último minuto?","opts":["Liverpool 0-1 Arsenal","Liverpool 0-2 Arsenal","Liverpool 1-3 Arsenal"],"ans":1,"exp":"Liverpool 0-2 Arsenal — Alan Smith y Michael Thomas en el tiempo añadido silenciaron Anfield.","iso":"2027-03-11","dayNum":70},{"d":"12-03","t":"curiosidad","tag":"Curiosidad · Camisetas","title":"El rojo grosella de despedida","body":"En la temporada 2005-06, para despedir Highbury en su último año antes de mudarse al Emirates, el Arsenal abandonó temporalmente el rojo y blanco para vestir una camiseta rojo grosella (redcurrant), el color original que usó el club al llegar a Highbury en 1913.","iso":"2027-03-12","dayNum":71},{"d":"13-03","t":"frase","tag":"Frase · Mikel Arteta","title":"La regla de los tres segundos","quote":"Cuando pierdes un duelo, no tienes tiempo para lamentarte; tu única obsesión debe ser recuperar el balón en los siguientes tres segundos.","author":"Mikel Arteta","body":"Intensidad tras pérdida como seña de identidad.","iso":"2027-03-13","dayNum":72},{"d":"14-03","t":"efemeride","tag":"Efeméride · 14 de marzo de 1979","title":"Nacimiento de Nicolas Anelka","body":"Fichado por Arsène Wenger con solo 17 años desde el PSG, el delantero francés fue fundamental en el doblete de 1998 y fue elegido Mejor Jugador Joven de la Premier League en 1999.","iso":"2027-03-14","dayNum":73},{"d":"15-03","t":"quien","tag":"¿Quién soy?","clues":["Jugaba como lateral izquierdo, salí de la cantera del club y fui titular indiscutible en los Invencibles.","Formé una sociedad letal en la banda izquierda junto a Robert Pirès y Thierry Henry.","En 2006 protagonizó un polémico traspaso al Chelsea que la afición de Highbury nunca le perdonó."],"ans":"Ashley Cole","iso":"2027-03-15","dayNum":74},{"d":"16-03","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador español fue capitán del Arsenal entre 2014 y 2016 antes de convertirse en su entrenador?","opts":["Santi Cazorla","Nacho Monreal","Mikel Arteta"],"ans":2,"exp":"Mikel Arteta — levantó dos FA Cups como jugador y otra como técnico en 2020.","iso":"2027-03-16","dayNum":75},{"d":"17-03","t":"curiosidad","tag":"Curiosidad · Emirates","title":"Visibilidad total sin columnas","body":"El diseño curvo de las cuatro gradas del Emirates Stadium permite una visibilidad sin obstáculos desde cualquier asiento y maximiza la circulación de aire para mantener el césped en condiciones óptimas todo el año.","iso":"2027-03-17","dayNum":76},{"d":"18-03","t":"frase","tag":"Frase · Arsène Wenger","title":"Presente y futuro","quote":"Un gran club tiene dos responsabilidades: ganar hoy y preparar el futuro de mañana.","author":"Arsène Wenger","body":"Equilibrio entre competitividad y sostenibilidad.","iso":"2027-03-18","dayNum":77},{"d":"19-03","t":"efemeride","tag":"Efeméride · 19 de marzo de 1995","title":"Nacimiento de Héctor Bellerín","body":"Formado en La Masía y pulido en Londres, el lateral derecho español disputó 239 partidos con el Arsenal y conquistó tres FA Cups, destacando por su velocidad supersónica.","iso":"2027-03-19","dayNum":78},{"d":"20-03","t":"quien","tag":"¿Quién soy?","clues":["Soy un portero inglés con coleta que defendió la portería del Arsenal entre 1990 y 2003.","Disputé 564 partidos oficiales con el club y gané tres ligas y cuatro FA Cups.","Mi parada imposible sobre la línea en una semifinal de FA Cup de 2003 ante el Sheffield United es considerada una de las mejores de la historia."],"ans":"David Seaman","iso":"2027-03-20","dayNum":79},{"d":"21-03","t":"trivia","tag":"Trivia Gunner","q":"¿Cuántos goles marcó Ian Wright en total con la camiseta del Arsenal?","opts":["165","185","205"],"ans":1,"exp":"185 goles en 288 partidos oficiales entre 1991 y 1998.","iso":"2027-03-21","dayNum":80},{"d":"22-03","t":"curiosidad","tag":"Curiosidad · Highbury","title":"La firma de Archibald Leitch","body":"El arquitecto encargado de diseñar las icónicas gradas de Highbury en los años 30 fue Archibald Leitch, el mismo ingeniero escocés que diseñó estadios míticos como Old Trafford, Anfield, Ibrox o Craven Cottage.","iso":"2027-03-22","dayNum":81},{"d":"23-03","t":"frase","tag":"Frase · Mikel Arteta","title":"Sin atajos hacia la cima","quote":"No hay atajos hacia la cima; cada entrenamiento tiene que jugarse como si fuera una final de Champions.","author":"Mikel Arteta","body":"Cultura de entrenamiento de máxima exigencia.","iso":"2027-03-23","dayNum":82},{"d":"24-03","t":"efemeride","tag":"Efeméride · 24 de marzo de 2001","title":"Nacimiento de William Saliba","body":"El central internacional francés se ha convertido en uno de los mejores defensas del mundo y en el pilar de la zaga gunner junto a Gabriel Magalhães.","iso":"2027-03-24","dayNum":83},{"d":"25-03","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Ajax en 1997 tras conquistar la Champions League con el club holandés.","Jugaba como extremo izquierdo y destacaba por mi velocidad endiablada y mi capacidad para golpear con ambas piernas.","Marqué el gol de la victoria en Old Trafford ante el Manchester United en marzo de 1998 que encaminó el título de liga."],"ans":"Marc Overmars","iso":"2027-03-25","dayNum":84},{"d":"26-03","t":"efemeride","tag":"Efeméride · 26 de marzo de 1982","title":"Nacimiento de Mikel Arteta","body":"Nacido en San Sebastián, llegó como jugador en agosto de 2011, fue capitán del equipo y regresó en diciembre de 2019 como entrenador para devolver al Arsenal a la lucha por la Premier League y la Champions.","iso":"2027-03-26","dayNum":85},{"d":"27-03","t":"trivia","tag":"Trivia Gunner","q":"¿Qué himno suena antes de cada partido en el Emirates Stadium desde 2022 y se ha convertido en el nuevo cántico insignia de la grada?","opts":["Wonderwall","The Angel (North London Forever)","Sweet Caroline"],"ans":1,"exp":"The Angel (North London Forever), compuesta por el cantautor y aficionado gunner Louis Dunford.","iso":"2027-03-27","dayNum":86},{"d":"28-03","t":"curiosidad","tag":"Curiosidad · Highbury","title":"Pioneros de la televisión en directo","body":"En 1937, Highbury fue el escenario del primer partido de fútbol retransmitido en directo por televisión en la historia del mundo: un encuentro de entrenamiento entre el primer equipo y el equipo reserva del Arsenal emitido por la BBC.","iso":"2027-03-28","dayNum":87},{"d":"29-03","t":"efemeride","tag":"Efeméride · 29 de marzo de 1973","title":"Nacimiento de Marc Overmars","body":"El veloz extremo neerlandés fue una pieza eléctrica del doblete de 1997-98, anotando tanto en Old Trafford en liga como en la final de la FA Cup ante el Newcastle en Wembley.","iso":"2027-03-29","dayNum":88},{"d":"30-03","t":"frase","tag":"Frase · Arsène Wenger","title":"Hablar en el césped","quote":"Cuando llegué a Inglaterra en 1996, la gente decía: «¿Quién es este francés con gafas que viene de Japón?». Lo único que importa es lo que haces en el campo.","author":"Arsène Wenger","body":"Respuesta elegante a los escépticos de su llegada a Londres.","iso":"2027-03-30","dayNum":89},{"d":"31-03","t":"quien","tag":"¿Quién soy?","clues":["Fui un defensa central inglés fichado directamente desde el eterno rival, el Tottenham Hotspur, en 2001.","Fui el líder silencioso de la defensa de los Invencibles junto a Kolo Touré.","Marqué de cabeza el gol del Arsenal en la final de la Champions League de 2006 en París."],"ans":"Sol Campbell","iso":"2027-03-31","dayNum":90},{"d":"01-04","t":"curiosidad","tag":"Curiosidad · Nombre del club","title":"Cuatro nombres en su historia","body":"Antes de llamarse definitivamente Arsenal, el club pasó por tres denominaciones anteriores: Dial Square (1886), Royal Arsenal (1886–1893) y Woolwich Arsenal (1893–1914), eliminando el nombre del barrio tras mudarse a Highbury.","iso":"2027-04-01","dayNum":91},{"d":"02-04","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador ostenta el récord histórico de más partidos oficiales disputados con la camiseta del Arsenal (722 encuentros)?","opts":["Tony Adams","David O'Leary","Pat Rice"],"ans":1,"exp":"David O'Leary — defendió la camiseta gunner durante 19 temporadas entre 1975 y 1993.","iso":"2027-04-02","dayNum":92},{"d":"03-04","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente de la Juventus en agosto de 1999 tras una breve etapa en Italia.","Empecé jugando como extremo izquierdo antes de que Arsène Wenger me reconvirtiera en delantero centro.","Soy el máximo goleador histórico del club con 228 tantos y tengo mi propia estatua fuera del Emirates."],"ans":"Thierry Henry","iso":"2027-04-03","dayNum":93},{"d":"04-04","t":"frase","tag":"Frase · Arsène Wenger","title":"La mejor medicina","quote":"Cuando pierdes un partido, quieres que llegue el siguiente cuanto antes; la mejor medicina en el fútbol siempre es el próximo encuentro.","author":"Arsène Wenger","body":"Mentalidad competitiva para pasar página tras una derrota.","iso":"2027-04-04","dayNum":94},{"d":"05-04","t":"trivia","tag":"Trivia Gunner","q":"¿Contra qué rival logró el Arsenal su mayor victoria en la historia de la Premier League (7-0 en enero de 2006)?","opts":["Everton","Middlesbrough","Sunderland"],"ans":1,"exp":"Middlesbrough — Thierry Henry firmó un hat-trick en aquella goleada en Highbury; también vencieron 7-0 al Everton en mayo de 2005.","iso":"2027-04-05","dayNum":95},{"d":"06-04","t":"curiosidad","tag":"Curiosidad · Emirates","title":"Ingeniería de acero y hormigón","body":"En la construcción del Emirates Stadium se emplearon más de 60.000 metros cúbicos de hormigón y 10.000 toneladas de acero, con una cubierta diseñada para proteger a todos los espectadores mientras deja pasar el máximo de luz natural al césped.","iso":"2027-04-06","dayNum":96},{"d":"07-04","t":"quien","tag":"¿Quién soy?","clues":["Fui mediocentro defensivo brasileño y campeón del mundo en 2002 antes de aterrizar en Highbury.","Era conocido como «El Muro Invisible» por mi colocación silenciosa y mi capacidad para sostener todo el ataque de los Invencibles.","Marqué el gol más rápido del Arsenal en la Champions League hasta entonces (a los 20 segundos ante el PSV en 2002)."],"ans":"Gilberto Silva","iso":"2027-04-07","dayNum":97},{"d":"08-04","t":"frase","tag":"Frase · Mikel Arteta","title":"Cultura diaria","quote":"La cultura de un club no es lo que dices en una rueda de prensa, es lo que haces cada día cuando nadie te está mirando.","author":"Mikel Arteta","body":"Sobre la construcción de hábitos ganadores en London Colney.","iso":"2027-04-08","dayNum":98},{"d":"09-04","t":"efemeride","tag":"Efeméride · 9 de abril de 2004","title":"Hat-trick salvador: Arsenal 4-2 Liverpool","body":"Tras caer eliminados esa misma semana en Champions y FA Cup, los Invencibles iban perdiendo 1-2 al descanso en Highbury hasta que Thierry Henry desató una exhibición histórica con tres goles para mantener vivo el sueño invicto.","iso":"2027-04-09","dayNum":99},{"d":"10-04","t":"trivia","tag":"Trivia Gunner","q":"¿Qué centrocampista galés marcó en dos finales distintas de la FA Cup (2014 y 2017) para dar el título al Arsenal?","opts":["Gareth Bale","Aaron Ramsey","Joe Allen"],"ans":1,"exp":"Aaron Ramsey — anotó el gol decisivo ante el Hull City en 2014 y ante el Chelsea en 2017.","iso":"2027-04-10","dayNum":100},{"d":"11-04","t":"curiosidad","tag":"Curiosidad · Lema","title":"Victoria Concordia Crescit","body":"El lema oficial en latín del Arsenal, «Victoria Concordia Crescit» (La victoria nace de la armonía), fue acuñado por el editor del programa oficial del club, Harry Homer, en la temporada 1947-48 y aparece en el escudo desde 1949.","iso":"2027-04-11","dayNum":101},{"d":"12-04","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Southampton en enero de 2006 con solo 16 años y fui convocado para el Mundial ese mismo verano sin haber debutado aún en Premier.","Lucí el dorsal 14 tras la marcha de Thierry Henry y marqué más de 100 goles con el club.","Mi carrera de 70 metros desde mi propia área para asistir a Adebayor en Anfield en 2008 es legendaria."],"ans":"Theo Walcott","iso":"2027-04-12","dayNum":102},{"d":"13-04","t":"frase","tag":"Frase · Arsène Wenger","title":"El gesto más generoso","quote":"Para mí, un gran pase es tan emocionante como un gol; es el gesto más generoso del fútbol.","author":"Arsène Wenger","body":"Elogio del juego asociativo frente al individualismo.","iso":"2027-04-13","dayNum":103},{"d":"14-04","t":"trivia","tag":"Trivia Gunner","q":"¿Qué futbolista marcó en diez partidos consecutivos de la Premier League con el Arsenal en 2001-02 (récord del club hasta hoy)?","opts":["Dennis Bergkamp","Thierry Henry","Ian Wright"],"ans":1,"exp":"Thierry Henry — lo logró entre marzo y agosto de 2002; Ian Wright había marcado en siete seguidos en 1994.","iso":"2027-04-14","dayNum":104},{"d":"15-04","t":"curiosidad","tag":"Curiosidad · Highbury","title":"The Home of Football","body":"La elegancia de sus suelos de mármol, la arquitectura de sus gradas y el cuidado exquisito de sus instalaciones hicieron que Highbury fuera conocido respetuosamente en toda Inglaterra como «The Home of Football» (El hogar del fútbol).","iso":"2027-04-15","dayNum":105},{"d":"16-04","t":"efemeride","tag":"Efeméride · 16 de abril de 1977","title":"Nacimiento de Freddie Ljungberg","body":"El extremo sueco disputó 328 partidos y marcó 72 goles con el Arsenal, ganando dos títulos de Premier League y tres FA Cups en sus nueve temporadas en Londres.","iso":"2027-04-16","dayNum":106},{"d":"17-04","t":"quien","tag":"¿Quién soy?","clues":["Me formé en la cantera del club y me apodaban «The Romford Pelé» con mucho cariño e ironía.","Fui un centrocampista todoterreno incansable, clave tanto en el doblete de 1998 como en el de 2002 y en los Invencibles.","Abrí el marcador con un golazo desde fuera del área en la final de la FA Cup de 2002 ante el Chelsea."],"ans":"Ray Parlour","iso":"2027-04-17","dayNum":107},{"d":"18-04","t":"trivia","tag":"Trivia Gunner","q":"¿Cuál fue el primer equipo inglés en ganar una liga de primera división sin perder ni un solo partido?","opts":["Preston North End (1888-89)","Arsenal (2003-04)","Liverpool (1987-88)"],"ans":0,"exp":"Preston North End lo logró en una liga de 22 partidos en 1889; el Arsenal fue el primero en hacerlo en la era moderna de 38 jornadas.","iso":"2027-04-18","dayNum":108},{"d":"19-04","t":"frase","tag":"Frase · Mikel Arteta","title":"Mirar a los ojos a Europa","quote":"Cuando jugamos con valentía, ritmo y hambre desde el primer minuto, este equipo puede mirar a los ojos a cualquiera en Europa.","author":"Mikel Arteta","body":"El regreso del Arsenal a la primera línea continental.","iso":"2027-04-19","dayNum":109},{"d":"20-04","t":"efemeride","tag":"Efeméride · 20 de abril de 2018","title":"Anuncio de despedida de Arsène Wenger","body":"Tras casi 22 años en el banquillo, el técnico francés comunicó oficialmente que dejaría el Arsenal al término de la temporada 2017-18, cerrando la etapa más transformadora de la historia moderna del club.","iso":"2027-04-20","dayNum":110},{"d":"21-04","t":"quien","tag":"¿Quién soy?","clues":["Llegué en 1996 desde el AC Milan prácticamente al mismo tiempo que Arsène Wenger.","Dominaba el centro del campo con mi zancada, potencia física y liderazgo, heredando el brazalete de Tony Adams.","Marqué el gol del empate en White Hart Lane el día que ganamos la liga invictos en 2004."],"ans":"Patrick Vieira","iso":"2027-04-21","dayNum":111},{"d":"22-04","t":"curiosidad","tag":"Curiosidad · Estatuas","title":"Cinco leyendas en bronce","body":"En la explanada exterior del Emirates Stadium hay cinco estatuas de bronce dedicadas a figuras legendarias del club: Herbert Chapman, Tony Adams, Thierry Henry, Dennis Bergkamp y Arsène Wenger.","iso":"2027-04-22","dayNum":112},{"d":"23-04","t":"trivia","tag":"Trivia Gunner","q":"¿Qué portero español conquistó dos Guantes de Oro consecutivos de la Premier League con el Arsenal en las temporadas 2023-24 y 2024-25?","opts":["Manuel Almunia","David Raya","Kepa Arrizabalaga"],"ans":1,"exp":"David Raya — llegó inicialmente cedido desde el Brentford en 2023 y se consolidó como pilar defensivo.","iso":"2027-04-23","dayNum":113},{"d":"24-04","t":"frase","tag":"Frase · Arsène Wenger","title":"Demostrar quién eres","quote":"La belleza del fútbol es que siempre te ofrece una nueva oportunidad de demostrar quién eres.","author":"Arsène Wenger","body":"Reflexión sobre el espíritu competitivo de cada jornada.","iso":"2027-04-24","dayNum":114},{"d":"25-04","t":"efemeride","tag":"Efeméride · 25 de abril de 2004","title":"Campeones en White Hart Lane","body":"El Arsenal empató 2-2 en el estadio del Tottenham Hotspur con goles de Patrick Vieira y Robert Pirès, proclamándose matemáticamente campeón de la Premier League en casa de su eterno rival por segunda vez en la historia (tras 1971).","iso":"2027-04-25","dayNum":115},{"d":"26-04","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Málaga en enero de 2013 y me gané al Emirates por mi fiabilidad, entrega y humildad.","Jugaba como lateral izquierdo (y ocasionalmente central) con el dorsal 18.","Marqué el gol del empate en la semifinal de la FA Cup de 2017 ante el Manchester City en Wembley."],"ans":"Nacho Monreal","iso":"2027-04-26","dayNum":116},{"d":"27-04","t":"trivia","tag":"Trivia Gunner","q":"¿Qué delantero nigeriano firmó un legendario hat-trick en 15 minutos para remontar un 2-0 adverso ante el Chelsea en Stamford Bridge en octubre de 1999?","opts":["Nwankwo Kanu","Alex Iwobi","Emmanuel Adebayor"],"ans":0,"exp":"Nwankwo Kanu — su tercer gol, escorado casi sin ángulo tras regatear al portero Ed de Goey, es historia pura de la Premier.","iso":"2027-04-27","dayNum":117},{"d":"28-04","t":"curiosidad","tag":"Curiosidad · Camisetas","title":"La mística del dorsal 14","body":"El número 14 se convirtió en un dorsal icónico en el Arsenal gracias a Thierry Henry, pero antes de él lo llevaron jugadores como Martin Keown o Eddie McGoldrick, y después lo heredaron Theo Walcott, Pierre-Emerick Aubameyang y Eddie Nketiah.","iso":"2027-04-28","dayNum":118},{"d":"29-04","t":"frase","tag":"Frase · Mikel Arteta","title":"Contagiar desde el esfuerzo","quote":"No podemos pedirle a la afición que crea si nosotros no transmitimos esa energía en cada carrera hacia atrás.","author":"Mikel Arteta","body":"El compromiso defensivo de los atacantes como base del equipo.","iso":"2027-04-29","dayNum":119},{"d":"30-04","t":"trivia","tag":"Trivia Gunner","q":"¿Cuántos títulos de liga inglesa suma en total el Arsenal en su palmarés histórico?","opts":["11","13","15"],"ans":1,"exp":"13 títulos de Primera División/Premier League conquistados entre 1931 y 2004.","iso":"2027-04-30","dayNum":120},{"d":"01-05","t":"curiosidad","tag":"Curiosidad · Invencibles","title":"Los números de la perfección","body":"Durante toda la temporada 2003-04 de la Premier League (38 partidos), el Arsenal sumó 90 puntos (26 victorias y 12 empates), anotó 73 goles y encajó solo 26, sin perder un solo encuentro en todo el campeonato.","iso":"2027-05-01","dayNum":121},{"d":"02-05","t":"efemeride","tag":"Efeméride · 2 de mayo de 1967","title":"Nacimiento de David Rocastle","body":"Conocido cariñosamente como «Rocky», fue uno de los canteranos más talentosos y queridos de la historia del club, pieza esencial en los títulos de liga de 1989 y 1991.","iso":"2027-05-02","dayNum":122},{"d":"03-05","t":"efemeride","tag":"Efeméride · 3 de mayo de 1998","title":"Arsenal 4-0 Everton: primer título de Wenger","body":"En una tarde festiva en Highbury, el equipo de Arsène Wenger conquistó su primer título de Premier League tras remontar 12 puntos de desventaja al Manchester United; Tony Adams cerró la goleada con una volea legendaria asistido por Steve Bould.","iso":"2027-05-03","dayNum":123},{"d":"04-05","t":"efemeride","tag":"Efeméride · 4 de mayo de 1994","title":"Campeones de la Recopa en Copenhague","body":"Un gol de volea con la zurda de Alan Smith en el minuto 20 y una exhibición defensiva permitieron al Arsenal de George Graham derrotar 1-0 al potente Parma italiano.","iso":"2027-05-04","dayNum":124},{"d":"05-05","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Spartak de Praga en 2006 y me apodaban «El Pequeño Mozart» por mi visión de juego.","Las lesiones frenaron mi continuidad, pero siempre brillé en los derbis del norte de Londres con golazos inolvidables.","Jugué diez temporadas en el Arsenal y gané las FA Cups de 2014 y 2015."],"ans":"Tomáš Rosický","iso":"2027-05-05","dayNum":125},{"d":"06-05","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador anotó el primer gol oficial del Arsenal en el Emirates Stadium en agosto de 2006 ante el Aston Villa?","opts":["Thierry Henry","Gilberto Silva","Robin van Persie"],"ans":1,"exp":"Gilberto Silva — empató el encuentro 1-1 en el minuto 84 tras el tanto inicial de Olof Mellberg.","iso":"2027-05-06","dayNum":126},{"d":"07-05","t":"efemeride","tag":"Efeméride · 7 de mayo de 2006","title":"Adiós a Highbury: Arsenal 4-2 Wigan","body":"Tras 93 años de historia, Highbury cerró sus puertas con un hat-trick de Thierry Henry, quien tras marcar el último gol se arrodilló para besar el césped del estadio.","iso":"2027-05-07","dayNum":127},{"d":"08-05","t":"efemeride","tag":"Efeméride · 8 de mayo de 2002","title":"Doblete conquistado en Old Trafford","body":"Un gol de Sylvain Wiltord dio al Arsenal la victoria por 0-1 ante el Manchester United, certificando el título de liga en el estadio de su máximo rival cuatro días después de ganar también la FA Cup.","iso":"2027-05-08","dayNum":128},{"d":"09-05","t":"frase","tag":"Frase · Arsène Wenger","title":"Respeto por la entrada","quote":"El fútbol se trata de emoción, estilo y respeto por la gente que paga su entrada para verte jugar.","author":"Arsène Wenger","body":"Compromiso estético con los aficionados.","iso":"2027-05-09","dayNum":129},{"d":"10-05","t":"efemeride","tag":"Efeméride · 10 de mayo de 1969","title":"Nacimiento de Dennis Bergkamp","body":"El genio neerlandés disputó 423 partidos, marcó 120 goles y cambió para siempre la cultura futbolística del Arsenal desde su llegada en 1995.","iso":"2027-05-10","dayNum":130},{"d":"11-05","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Montpellier en 2012 con la difícil misión de cubrir el vacío goleador dejado por Robin van Persie.","Gané el Premio Puskás de la FIFA en 2017 por mi inolvidable «gol del escorpión» ante el Crystal Palace en el Emirates.","Marqué 105 goles con el Arsenal y di asistencias decisivas en las finales de FA Cup de 2014 y 2017."],"ans":"Olivier Giroud","iso":"2027-05-11","dayNum":131},{"d":"12-05","t":"efemeride","tag":"Efeméride · 12 de mayo de 1979","title":"La «Final de los Cinco Minutos» (3-2)","body":"Tras ir ganando 2-0 ante el Manchester United en Wembley y encajar dos goles en los minutos 86 y 88, Alan Sunderland marcó el 3-2 definitivo en el minuto 89 en una de las finales de FA Cup más dramáticas de la historia.","iso":"2027-05-12","dayNum":132},{"d":"13-05","t":"efemeride","tag":"Efeméride · 13 de mayo de 2018","title":"Último partido de Arsène Wenger","body":"El técnico francés se despidió dirigiendo su partido número 1.235 con el Arsenal en una victoria por 0-1 ante el Huddersfield Town con gol de Pierre-Emerick Aubameyang.","iso":"2027-05-13","dayNum":133},{"d":"14-05","t":"trivia","tag":"Trivia Gunner","q":"¿En qué año ganó el Arsenal el primer doblete (Liga y FA Cup) de su historia?","opts":["1931","1971","1998"],"ans":1,"exp":"1971 — bajo el mando de Bertie Mee, tras ganar la liga en White Hart Lane y vencer al Liverpool en la prórroga de Wembley con un gol de Charlie George.","iso":"2027-05-14","dayNum":134},{"d":"15-05","t":"efemeride","tag":"Efeméride · 15 de mayo de 2004","title":"Los Invencibles completan la hazaña","body":"Con goles de Thierry Henry de penalti y Patrick Vieira ante el Leicester City (2-1), el Arsenal cerró los 38 partidos de la Premier League sin una sola derrota.","iso":"2027-05-15","dayNum":135},{"d":"16-05","t":"curiosidad","tag":"Curiosidad · Récord europeo","title":"995 minutos imbatidos en Champions","body":"Durante la Champions League 2005-06, el Arsenal estableció el récord histórico de la competición al encadenar 10 partidos consecutivos (995 minutos) sin encajar ni un solo gol hasta la final de París.","iso":"2027-05-16","dayNum":136},{"d":"17-05","t":"efemeride","tag":"Efeméride · 17 de mayo","title":"El día talismán de la FA Cup","body":"En esta misma fecha el Arsenal conquistó dos finales de FA Cup inolvidables: en 2003 ante el Southampton (1-0 en Cardiff con gol de Robert Pirès) y en 2014 ante el Hull City (3-2 en la prórroga en Wembley con goles de Cazorla, Koscielny y Ramsey).","iso":"2027-05-17","dayNum":137},{"d":"18-05","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Feyenoord en 2004 como un joven extremo zurdo con un golpeo de balón extraordinario.","Fui capitán del equipo y gané la Bota de Oro de la Premier League en la temporada 2011-12 con 30 goles en liga.","Mi fichaje por el Manchester United en el verano de 2012 rompió el corazón de muchos aficionados gunners."],"ans":"Robin van Persie","iso":"2027-05-18","dayNum":138},{"d":"19-05","t":"frase","tag":"Frase · Mikel Arteta","title":"Respetar la historia","quote":"Representar a este club significa respetar su historia, cuidar a su gente y dejar cada gota de sudor por este escudo.","author":"Mikel Arteta","body":"Sobre el sentido de pertenencia en el Arsenal.","iso":"2027-05-19","dayNum":139},{"d":"20-05","t":"trivia","tag":"Trivia Gunner","q":"¿Qué lateral derecho camerunés fue titular indiscutible en los Invencibles y marcó un penalti decisivo ante el Tottenham en 2002?","opts":["Emmanuel Eboué","Lauren","Alex Song"],"ans":1,"exp":"Lauren — llegó procedente del Mallorca en 2000 y ganó dos ligas y tres FA Cups con el Arsenal.","iso":"2027-05-20","dayNum":140},{"d":"21-05","t":"efemeride","tag":"Efeméride · 21 de mayo de 2005","title":"La despedida perfecta de Patrick Vieira","body":"En la final de la FA Cup ante el Manchester United en Cardiff (0-0 tras 120 minutos), Vieira lanzó y anotó el último penalti de la tanda para dar el título al Arsenal en el que sería su último toque de balón con el club.","iso":"2027-05-21","dayNum":141},{"d":"22-05","t":"curiosidad","tag":"Curiosidad · Highbury","title":"El último gol en Highbury","body":"El último gol oficial marcado en la historia de Highbury lo anotó Thierry Henry de penalti en el minuto 76 ante el Wigan Athletic el 7 de mayo de 2006, sellando su hat-trick de despedida.","iso":"2027-05-22","dayNum":142},{"d":"23-05","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Brighton en 2021 por 50 millones de libras como defensa central.","Me reconvertí con éxito en lateral derecho bajo Mikel Arteta, formando una sociedad brillante con Bukayo Saka.","Llevo el dorsal 4, soy inglés y destaco por mi serenidad con balón y mi carácter competitivo."],"ans":"Ben White","iso":"2027-05-23","dayNum":143},{"d":"24-05","t":"trivia","tag":"Trivia Gunner","q":"¿Cuál es el récord de asistencias en una sola temporada de la Premier League, logrado por Thierry Henry en 2002-03?","opts":["18","20","22"],"ans":1,"exp":"20 asistencias en una misma campaña liguera — además marcó 24 goles ese mismo curso.","iso":"2027-05-24","dayNum":144},{"d":"25-05","t":"frase","tag":"Frase · Arsène Wenger","title":"Ambición y elegancia","quote":"El estilo de un equipo es el reflejo de los valores de su club; nosotros siempre elegimos jugar con ambición y elegancia.","author":"Arsène Wenger","body":"Identidad futbolística como bandera del Arsenal.","iso":"2027-05-25","dayNum":145},{"d":"26-05","t":"efemeride","tag":"Efeméride · 26 de mayo de 1989","title":"«It's up for grabs now!» — Anfield '89","body":"El Arsenal necesitaba ganar por dos goles en casa del Liverpool en la última jornada para llevarse la liga; tras el 0-1 de Alan Smith, Michael Thomas marcó en el minuto 91 para firmar el 0-2 más dramático del fútbol inglés.","iso":"2027-05-26","dayNum":146},{"d":"27-05","t":"efemeride","tag":"Efeméride · 27 de mayo de 2017","title":"Séptima FA Cup de Wenger (2-1 al Chelsea)","body":"Con goles de Alexis Sánchez y Aaron Ramsey en Wembley, Arsène Wenger se convirtió en el entrenador más laureado en la historia de la FA Cup con 7 trofeos.","iso":"2027-05-27","dayNum":147},{"d":"28-05","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Real Madrid en 2013 y fui el rey de las asistencias en el Emirates durante varias temporadas.","Llevé primero el dorsal 11 y luego el 10, conquistando tres FA Cups con el club.","Mi control en carrera ante el Ludogorets en Champions en 2016, dejando sentados al portero y dos defensas, es pura poesía."],"ans":"Mesut Özil","iso":"2027-05-28","dayNum":148},{"d":"29-05","t":"curiosidad","tag":"Curiosidad · Emirates","title":"A 500 metros de casa","body":"El Emirates Stadium está situado en Ashburton Grove, a apenas 500 metros de distancia del antiguo Highbury, por lo que el club mantuvo intacto su arraigo en el corazón de Islington.","iso":"2027-05-29","dayNum":149},{"d":"30-05","t":"efemeride","tag":"Efeméride · 30 de mayo de 2015","title":"Goleada en Wembley: Arsenal 4-0 Aston Villa","body":"Los Gunners revalidaron la FA Cup con una exhibición memorable y goles de Theo Walcott, un zapatazo lejano de Alexis Sánchez, Per Mertesacker y Olivier Giroud.","iso":"2027-05-30","dayNum":150},{"d":"31-05","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador noruego se convirtió en capitán del primer equipo del Arsenal en julio de 2022?","opts":["Sander Berge","Martin Ødegaard","Erling Haaland"],"ans":1,"exp":"Martin Ødegaard — heredó el brazalete tras consolidarse como el cerebro creativo del equipo.","iso":"2027-05-31","dayNum":151},{"d":"01-06","t":"efemeride","tag":"Efeméride · 1 de junio de 2019","title":"En memoria de José Antonio Reyes","body":"El mundo del fútbol despidió al talentoso extremo utrerano, recordado siempre en Londres por su alegría contagiosa y su papel clave en la recta final de la temporada de los Invencibles.","iso":"2027-06-01","dayNum":152},{"d":"02-06","t":"trivia","tag":"Trivia Gunner","q":"¿Qué entrenador dirigió al Arsenal entre George Graham y Arsène Wenger (temporada 1995-96)?","opts":["Bruce Rioch","Stewart Houston","Terry Neill"],"ans":0,"exp":"Bruce Rioch — bajo su mandato llegó Dennis Bergkamp al club en el verano de 1995.","iso":"2027-06-02","dayNum":153},{"d":"03-06","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Chelsea en el verano de 2023 tras haber marcado el gol de una final de Champions dos años antes.","Empecé jugando como interior izquierdo antes de brillar como falso nueve gracias a mi juego aéreo y desmarques.","Soy alemán, llevo el dorsal 29 y la afición canta mi nombre al ritmo de «Waka Waka»."],"ans":"Kai Havertz","iso":"2027-06-03","dayNum":154},{"d":"04-06","t":"efemeride","tag":"Efeméride · 4 de junio de 1985","title":"Nacimiento de Lukas Podolski","body":"El delantero alemán enamoró al Emirates con su potente disparo con la pierna izquierda y su carisma, conquistando la FA Cup de 2014 antes de marcharse en 2015.","iso":"2027-06-04","dayNum":155},{"d":"05-06","t":"efemeride","tag":"Efeméride · 5 de junio de 1997","title":"Nacimiento de Kieran Tierney","body":"Fichado desde el Celtic en 2019, el lateral izquierdo escocés se ganó el respeto de toda la grada por su entrega sin límites y su golazo bajo la nieve ante el West Bromwich Albion.","iso":"2027-06-05","dayNum":156},{"d":"06-06","t":"curiosidad","tag":"Curiosidad · Hale End","title":"La fábrica de talento de Hale End","body":"La academia juvenil del Arsenal, situada en Hale End (Walthamstow, este de Londres), ha formado a figuras modernas como Bukayo Saka, Emile Smith Rowe, Eddie Nketiah, Myles Lewis-Skelly y Ethan Nwaneri.","iso":"2027-06-06","dayNum":157},{"d":"07-06","t":"frase","tag":"Frase · Arsène Wenger","title":"Construir algo duradero","quote":"La paciencia es la virtud más difícil de encontrar en el fútbol moderno, pero sin ella es imposible construir algo duradero.","author":"Arsène Wenger","body":"Sobre la importancia de los proyectos a largo plazo.","iso":"2027-06-07","dayNum":158},{"d":"08-06","t":"trivia","tag":"Trivia Gunner","q":"¿Contra qué club español disputó el Arsenal la final de la Recopa de Europa de 1995 en París?","opts":["Valencia","Real Zaragoza","Atlético de Madrid"],"ans":1,"exp":"Real Zaragoza — el conjunto aragonés ganó 2-1 en el último minuto de la prórroga con un recordado gol de Nayim desde medio campo.","iso":"2027-06-08","dayNum":159},{"d":"09-06","t":"quien","tag":"¿Quién soy?","clues":["Fui lateral derecho inglés y formé parte de la legendaria defensa de los cuatro de atrás junto a Tony Adams, Steve Bould y Nigel Winterburn.","Disputé 619 partidos oficiales con el Arsenal entre 1988 y 2002.","Gané cuatro títulos de liga y tres FA Cups con el club antes de convertirme en analista televisivo."],"ans":"Lee Dixon","iso":"2027-06-09","dayNum":160},{"d":"10-06","t":"curiosidad","tag":"Curiosidad · Fundación","title":"El origen del color rojo","body":"Los trabajadores de la fábrica de municiones Royal Arsenal que fundaron el club en 1886 eligieron inicialmente el color rojo oscuro porque antiguos jugadores del Nottingham Forest (entre ellos Fred Beardsley y Morris Bates) donaron un juego de camisetas de su antiguo equipo.","iso":"2027-06-10","dayNum":161},{"d":"11-06","t":"efemeride","tag":"Efeméride · 11 de junio de 1999","title":"Nacimiento de Kai Havertz","body":"El internacional alemán se convirtió en una pieza táctica fundamental en el ataque de Mikel Arteta por su versatilidad, sacrificio sin balón y goles decisivos.","iso":"2027-06-11","dayNum":162},{"d":"12-06","t":"efemeride","tag":"Efeméride · 12 de junio de 1945","title":"Nacimiento de Pat Jennings","body":"El legendario guardameta norirlandés defendió la portería del Arsenal durante ocho temporadas (1977–1985), disputando más de 300 partidos y ganando la FA Cup de 1979.","iso":"2027-06-12","dayNum":163},{"d":"13-06","t":"trivia","tag":"Trivia Gunner","q":"¿Qué futbolista firmó un hat-trick de asistencias en una primera parte ante el Fulham en marzo de 2023?","opts":["Leandro Trossard","Bukayo Saka","Martin Ødegaard"],"ans":0,"exp":"Leandro Trossard — se convirtió en el primer jugador en la historia de la Premier League en dar tres asistencias en la primera mitad de un partido fuera de casa.","iso":"2027-06-13","dayNum":164},{"d":"14-06","t":"frase","tag":"Frase · Mikel Arteta","title":"Miradas en el túnel","quote":"Cuando miras a los ojos a tus jugadores antes de salir al túnel y ves determinación total, sabes que estás listo para competir.","author":"Mikel Arteta","body":"La preparación mental previa al pitido inicial.","iso":"2027-06-14","dayNum":165},{"d":"15-06","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del West Ham United en julio de 2023 como el fichaje más caro de la historia del Arsenal.","Llevo el dorsal 41, domino las recuperaciones en el centro del campo y marco goles agónicos en los minutos finales.","Mis dos golazos de falta directa ante el Real Madrid en los cuartos de final de la Champions 2025 hicieron historia en el Emirates."],"ans":"Declan Rice","iso":"2027-06-15","dayNum":166},{"d":"16-06","t":"curiosidad","tag":"Curiosidad · Rivalidad","title":"El ascenso de 1919","body":"El Derbi del Norte de Londres entre el Arsenal y el Tottenham Hotspur se intensificó definitivamente en 1919, cuando la liga inglesa se amplió de 20 a 22 equipos y el Arsenal fue elegido para ascender a Primera División por delante del Tottenham.","iso":"2027-06-16","dayNum":167},{"d":"17-06","t":"trivia","tag":"Trivia Gunner","q":"¿Qué dorsal vistió Cesc Fàbregas durante su etapa en el primer equipo del Arsenal?","opts":["4","8","10"],"ans":0,"exp":"4 — lo heredó tras la marcha de Patrick Vieira en 2005.","iso":"2027-06-17","dayNum":168},{"d":"18-06","t":"efemeride","tag":"Efeméride · 18 de junio","title":"Cumpleaños doble de goleadores","body":"En esta fecha nacieron dos atacantes muy queridos por la afición gunner: Pierre-Emerick Aubameyang (18 de junio de 1989) y Gabriel Martinelli (18 de junio de 2001).","iso":"2027-06-18","dayNum":169},{"d":"19-06","t":"frase","tag":"Frase · Arsène Wenger","title":"El hambre juvenil","quote":"Nunca subestimes el hambre de un jugador joven al que le das la oportunidad de demostrar su talento en el gran escenario.","author":"Arsène Wenger","body":"Confianza total en las promesas de la cantera.","iso":"2027-06-19","dayNum":170},{"d":"20-06","t":"efemeride","tag":"Efeméride · 20 de junio de 1995","title":"Fichaje de Dennis Bergkamp","body":"El Arsenal cerró la contratación del delantero neerlandés procedente del Inter de Milán por 7,5 millones de libras, marcando el inicio de la transformación estilística del club.","iso":"2027-06-20","dayNum":171},{"d":"21-06","t":"quien","tag":"¿Quién soy?","clues":["Debuté en el primer equipo en 2014 siendo apenas un adolescente y marqué un golazo ante el Bayern de Múnich en Champions en 2019.","Jugué inicialmente con el dorsal 17 y luego heredé el histórico número 7 tras la salida de Alexis Sánchez.","Soy nigeriano, sobrino de Jay-Jay Okocha y gané la FA Cup de 2017 con los Gunners."],"ans":"Alex Iwobi","iso":"2027-06-21","dayNum":172},{"d":"22-06","t":"trivia","tag":"Trivia Gunner","q":"¿Quién fue el capitán que levantó la FA Cup de 2020 en Wembley tras derrotar 2-1 al Chelsea?","opts":["Alexandre Lacazette","Pierre-Emerick Aubameyang","Granit Xhaka"],"ans":1,"exp":"Pierre-Emerick Aubameyang — marcó los dos goles de la remontada gunner en aquella final.","iso":"2027-06-22","dayNum":173},{"d":"23-06","t":"curiosidad","tag":"Curiosidad · Highbury","title":"Un jardín donde estuvo el césped","body":"En el centro del terreno de juego del antiguo Highbury se conserva hoy un jardín comunitario cerrado al público general, rodeado por los cuatro bloques residenciales en los que se transformaron sus gradas históricas.","iso":"2027-06-23","dayNum":174},{"d":"24-06","t":"frase","tag":"Frase · Mikel Arteta","title":"Talento y disciplina","quote":"El talento te abre la puerta, pero el trabajo diario y la disciplina son los que te mantienen en la élite.","author":"Mikel Arteta","body":"Sobre la constancia necesaria para competir al máximo nivel.","iso":"2027-06-24","dayNum":175},{"d":"25-06","t":"trivia","tag":"Trivia Gunner","q":"¿Cuántos partidos oficiales dirigió Arsène Wenger en total al frente del Arsenal entre 1996 y 2018?","opts":["1.000","1.150","1.235"],"ans":2,"exp":"1.235 partidos oficiales, con un balance de 707 victorias.","iso":"2027-06-25","dayNum":176},{"d":"26-06","t":"quien","tag":"¿Quién soy?","clues":["Llegué en 2016 procedente del Borussia Mönchengladbach y fui un centrocampista zurdo con un carácter volcánico.","Viví una redención extraordinaria con Mikel Arteta tras haber perdido el brazalete de capitán en 2019.","Me despedí del Emirates en mayo de 2023 marcando un doblete en los primeros 14 minutos ante el Wolverhampton."],"ans":"Granit Xhaka","iso":"2027-06-26","dayNum":177},{"d":"27-06","t":"curiosidad","tag":"Curiosidad · Gunnersaurus","title":"El dinosaurio más gunner","body":"La mascota oficial del club, Gunnersaurus Rex, nació en 1993 gracias al dibujo ganador de un concurso infantil organizado por el club para jóvenes aficionados llamado Peter Lovell, que entonces tenía 11 años.","iso":"2027-06-27","dayNum":178},{"d":"28-06","t":"efemeride","tag":"Efeméride · 28 de junio de 2023","title":"Fichaje de Kai Havertz","body":"El Arsenal oficializó la incorporación del internacional alemán procedente del Chelsea, inaugurando un mercado estival histórico en el que también llegarían Declan Rice y Jurriën Timber.","iso":"2027-06-28","dayNum":179},{"d":"29-06","t":"frase","tag":"Frase · Arsène Wenger","title":"Lo que de verdad queda","quote":"Cuando miras atrás en tu carrera, no recuerdas los coches ni las cuentas bancarias; recuerdas las noches mágicas compartidas con tus compañeros y tu afición.","author":"Arsène Wenger","body":"El valor humano y emocional del fútbol.","iso":"2027-06-29","dayNum":180},{"d":"30-06","t":"trivia","tag":"Trivia Gunner","q":"¿En qué estadio londinense disputó el Arsenal sus partidos como local en la Champions League durante las temporadas 1998-99 y 1999-2000 para aumentar el aforo?","opts":["Stamford Bridge","Antiguo Estadio de Wembley","Upton Park"],"ans":1,"exp":"El antiguo Estadio de Wembley — más de 73.000 aficionados acudían a aquellas noches europeas antes de regresar a Highbury.","iso":"2027-06-30","dayNum":181},{"d":"01-07","t":"curiosidad","tag":"Curiosidad · Trofeo FA Cup","title":"6,3 kilos de plata de ley","body":"El trofeo actual de la FA Cup utilizado desde 2014 pesa 6,3 kilos de plata de ley y el Arsenal fue precisamente el primer equipo en levantarlo tras derrotar al Hull City en Wembley en mayo de ese año.","iso":"2027-07-01","dayNum":182},{"d":"02-07","t":"trivia","tag":"Trivia Gunner","q":"¿Quién es el jugador más joven en debutar oficialmente en la historia de la Premier League, lográndolo con el Arsenal en septiembre de 2022 con 15 años y 181 días?","opts":["Bukayo Saka","Ethan Nwaneri","Cesc Fàbregas"],"ans":1,"exp":"Ethan Nwaneri — saltó al césped en los minutos finales ante el Brentford.","iso":"2027-07-02","dayNum":183},{"d":"03-07","t":"quien","tag":"¿Quién soy?","clues":["Llegué en 2002 procedente del ASEC Mimosas de Costa de Marfil por apenas 150.000 libras tras una prueba en la que llegué a hacerle una entrada al propio Arsène Wenger.","Fui titular indiscutible en el centro de la zaga de los Invencibles junto a Sol Campbell.","Mis compañeros y la grada coreaban mi nombre junto al de mi hermano Yaya."],"ans":"Kolo Touré","iso":"2027-07-03","dayNum":184},{"d":"04-07","t":"efemeride","tag":"Efeméride · 4 de julio de 2022","title":"Fichaje de Gabriel Jesus","body":"El delantero brasileño llegó procedente del Manchester City y revolucionó de inmediato la presión alta y la movilidad ofensiva del Arsenal de Mikel Arteta.","iso":"2027-07-04","dayNum":185},{"d":"05-07","t":"frase","tag":"Frase · Arsène Wenger","title":"Hacer feliz a la gente","quote":"Cuando tienes un balón en los pies, tienes el poder de hacer feliz a la gente que te está mirando.","author":"Arsène Wenger","body":"La esencia del espectáculo futbolístico.","iso":"2027-07-05","dayNum":186},{"d":"06-07","t":"trivia","tag":"Trivia Gunner","q":"¿Qué dorsal lució Jack Wilshere en el primer equipo del Arsenal tras heredar el número de Robin van Persie en 2012?","opts":["8","10","19"],"ans":1,"exp":"10 — anteriormente había llevado el 19 cuando brilló ante el Barcelona en 2011.","iso":"2027-07-06","dayNum":187},{"d":"07-07","t":"curiosidad","tag":"Curiosidad · Highbury","title":"Sin fútbol en Navidad ni Viernes Santo","body":"Antes de que el Arsenal se mudara a Highbury en 1913, los terrenos del estadio pertenecían a la St John's College of Divinity, una institución religiosa que alquiló la parcela al club bajo la condición de que no se jugaran partidos en Viernes Santo ni en Navidad.","iso":"2027-07-07","dayNum":188},{"d":"08-07","t":"quien","tag":"¿Quién soy?","clues":["Nací en el propio barrio de Islington, crecí viendo al equipo en Highbury y cumplí el sueño de vestir su camiseta.","Marqué el gol de la victoria en la prórroga de la final de la FA Cup de 1971 ante el Liverpool para sellar el primer doblete del club.","Mi celebración tumbado boca arriba sobre el césped de Wembley con los brazos en alto es una de las fotos más icónicas del fútbol inglés."],"ans":"Charlie George","iso":"2027-07-08","dayNum":189},{"d":"09-07","t":"trivia","tag":"Trivia Gunner","q":"¿Qué futbolista marcó un golazo de combinación colectiva ante el Norwich City en octubre de 2013 considerado uno de los mejores goles en equipo de la historia de la Premier League?","opts":["Santi Cazorla","Jack Wilshere","Mesut Özil"],"ans":1,"exp":"Jack Wilshere — culminó al primer toque una pared vertiginosa con Olivier Giroud y Santi Cazorla en el Emirates.","iso":"2027-07-09","dayNum":190},{"d":"10-07","t":"frase","tag":"Frase · Mikel Arteta","title":"Evolucionar cada semana","quote":"No podemos conformarnos con estar cerca; en este club la exigencia diaria es ganar y evolucionar cada semana.","author":"Mikel Arteta","body":"Ambición constante tras volver a pelear por la Premier League.","iso":"2027-07-10","dayNum":191},{"d":"11-07","t":"efemeride","tag":"Efeméride · 11 de julio de 2014","title":"Fichaje de Alexis Sánchez","body":"El Arsenal cerró la llegada del atacante chileno procedente del FC Barcelona, firmando una primera temporada espectacular con 25 goles entre todas las competiciones.","iso":"2027-07-11","dayNum":192},{"d":"12-07","t":"curiosidad","tag":"Curiosidad · Emirates","title":"Un túnel con sonido envolvente","body":"El túnel de vestuarios del Emirates Stadium está equipado con paneles acústicos y pantallas que reproducen los cánticos de la grada para que los jugadores sientan la atmósfera del estadio desde antes de pisar el césped.","iso":"2027-07-12","dayNum":193},{"d":"13-07","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Lorient francés en 2010 como un central prácticamente desconocido y terminé disputando 353 partidos con el club.","Marqué goles decisivos tanto en la final de la FA Cup de 2014 como en la de 2017.","Fui capitán del primer equipo y llevaba el dorsal 6."],"ans":"Laurent Koscielny","iso":"2027-07-13","dayNum":194},{"d":"14-07","t":"efemeride","tag":"Efeméride · 14 de julio de 2023","title":"Fichaje de Jurriën Timber","body":"El polivalente defensa neerlandés aterrizó en Londres procedente del Ajax; tras superar una grave lesión de rodilla en su debut liguero, se consolidó como uno de los defensores más fiables del equipo.","iso":"2027-07-14","dayNum":195},{"d":"15-07","t":"efemeride","tag":"Efeméride · 15 de julio de 2023","title":"Fichaje récord de Declan Rice","body":"El Arsenal oficializó la llegada del centrocampista internacional inglés por 105 millones de libras, convirtiéndose en el traspaso más alto de la historia del club.","iso":"2027-07-15","dayNum":196},{"d":"16-07","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador anotó el primer gol de toda la temporada 2017-18 de la Premier League a los 94 segundos de partido con la camiseta del Arsenal?","opts":["Alexis Sánchez","Alexandre Lacazette","Danny Welbeck"],"ans":1,"exp":"Alexandre Lacazette — marcó de cabeza en su debut liguero ante el Leicester City en un vibrante 4-3.","iso":"2027-07-16","dayNum":197},{"d":"17-07","t":"frase","tag":"Frase · Arsène Wenger","title":"Mantener el hambre","quote":"Lo más difícil en el deporte de élite no es llegar una vez a la cima, sino mantener el hambre todos los días durante años.","author":"Arsène Wenger","body":"Reflexión sobre la longevidad competitiva.","iso":"2027-07-17","dayNum":198},{"d":"18-07","t":"quien","tag":"¿Quién soy?","clues":["Fui el primer futbolista brasileño de la historia en ganar la Premier League, lográndolo con el Arsenal en 2002.","Formé parte de los Invencibles en 2003-04 ocupando el centro del campo junto a Vieira y Gilberto Silva.","Regresé al club en 2019 como director técnico y deportivo para liderar la reconstrucción junto a Mikel Arteta."],"ans":"Edu Gaspar","iso":"2027-07-18","dayNum":199},{"d":"19-07","t":"curiosidad","tag":"Curiosidad · Camisetas","title":"De JVC y Dreamcast a O2","body":"Los patrocinadores más icónicos de las camisetas clásicas del Arsenal son JVC (1981–1999), Sega / Dreamcast (1999–2002) y O2 (2002–2006), marca que lucía en el pecho durante la temporada de los Invencibles.","iso":"2027-07-19","dayNum":200},{"d":"20-07","t":"trivia","tag":"Trivia Gunner","q":"¿Quién fue el máximo goleador del Arsenal en la temporada 2019-20 de la Premier League con 22 tantos?","opts":["Alexandre Lacazette","Pierre-Emerick Aubameyang","Nicolas Pépé"],"ans":1,"exp":"Pierre-Emerick Aubameyang — se quedó a un solo gol de revalidar la Bota de Oro de la liga.","iso":"2027-07-20","dayNum":201},{"d":"21-07","t":"frase","tag":"Frase · Mikel Arteta","title":"El orgullo de la cantera","quote":"Cuando un jugador joven de nuestra academia debuta en el Emirates, todo el club siente que el trabajo de años tiene sentido.","author":"Mikel Arteta","body":"Sobre el valor de Hale End en la identidad del primer equipo.","iso":"2027-07-21","dayNum":202},{"d":"22-07","t":"efemeride","tag":"Efeméride · 22 de julio de 2006","title":"Primer partido en el Emirates Stadium","body":"El nuevo estadio se estrenó con el partido homenaje a Dennis Bergkamp ante el Ajax (2-1), en una noche emotiva en la que jugaron juntos Thierry Henry, Ian Wright, Johan Cruyff y Marco van Basten.","iso":"2027-07-22","dayNum":203},{"d":"23-07","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Brighton en enero de 2023 y celebraba cada gol haciendo unas gafas con los dedos alrededor de mis ojos.","Puedo jugar como falso nueve, extremo izquierdo o mediapunta con la misma eficacia.","Soy belga, llevo el dorsal 19 y marqué un gol clave ante el Oporto en los octavos de Champions de 2024."],"ans":"Leandro Trossard","iso":"2027-07-23","dayNum":204},{"d":"24-07","t":"trivia","tag":"Trivia Gunner","q":"¿Qué delantero del Arsenal ganó dos Botas de Oro consecutivas de la liga inglesa en las temporadas 1988-89 y 1990-91?","opts":["Ian Wright","Alan Smith","Kevin Campbell"],"ans":1,"exp":"Alan Smith — también marcó el primer gol en la histórica noche de Anfield en 1989.","iso":"2027-07-24","dayNum":205},{"d":"25-07","t":"curiosidad","tag":"Curiosidad · Reloj de Highbury","title":"El reloj que regulaba los partidos","body":"Durante décadas, el árbitro de los partidos en Highbury consultaba el reloj gigante de la grada Clock End para controlar el tiempo añadido, hasta que la Football League obligó a retirar el minutero de los últimos cinco minutos para evitar protestas de la grada.","iso":"2027-07-25","dayNum":206},{"d":"26-07","t":"efemeride","tag":"Efeméride · 26 de julio de 1985","title":"Nacimiento de Gaël Clichy","body":"El veloz lateral izquierdo francés debutó con apenas 18 años en la temporada 2003-04, convirtiéndose en el futbolista más joven en recibir la medalla de campeón de los Invencibles.","iso":"2027-07-26","dayNum":207},{"d":"27-07","t":"frase","tag":"Frase · Arsène Wenger","title":"Proteger y exigir","quote":"Un entrenador debe proteger a sus jugadores en público y exigirles el máximo en privado.","author":"Arsène Wenger","body":"Regla de oro en la gestión de vestuarios de élite.","iso":"2027-07-27","dayNum":208},{"d":"28-07","t":"quien","tag":"¿Quién soy?","clues":["Me formé en la academia del club, pasé por el Aston Villa y el Everton, y regresé a Highbury en 1993 para hacer historia.","Fui un central férreo y temperamental, campeón de tres ligas y pieza importante de los Invencibles.","Mi icónico salto de celebración frente a Ruud van Nistelrooy tras fallar un penalti en Old Trafford en 2003 dio la vuelta al mundo."],"ans":"Martin Keown","iso":"2027-07-28","dayNum":209},{"d":"29-07","t":"efemeride","tag":"Efeméride · 29 de julio de 2024","title":"Fichaje de Riccardo Calafiori","body":"El elegante defensa internacional italiano llegó procedente del Bolonia para reforzar el perfil zurdo de la zaga gunner con el dorsal 33.","iso":"2027-07-29","dayNum":210},{"d":"30-07","t":"trivia","tag":"Trivia Gunner","q":"¿Cuántos goles marcó Dennis Bergkamp en total en partidos oficiales con el Arsenal?","opts":["95","120","142"],"ans":1,"exp":"120 goles en 423 encuentros oficiales entre 1995 y 2006.","iso":"2027-07-30","dayNum":211},{"d":"31-07","t":"curiosidad","tag":"Curiosidad · Escudo","title":"El escudo moderno de 2002","body":"El escudo moderno actual del Arsenal, con el cañón dorado apuntando hacia la derecha sobre un fondo rojo y azul marino, fue introducido en 2002 para modernizar la identidad visual del club y proteger sus derechos de marca.","iso":"2027-07-31","dayNum":212},{"d":"01-08","t":"efemeride","tag":"Efeméride · 1 de agosto de 2020","title":"La 14ª FA Cup en Wembley (2-1 al Chelsea)","body":"En una final disputada a puerta cerrada por la pandemia, un doblete de Pierre-Emerick Aubameyang remontó el gol inicial de Pulisic para dar a Mikel Arteta su primer título como entrenador.","iso":"2027-08-01","dayNum":213},{"d":"02-08","t":"trivia","tag":"Trivia Gunner","q":"¿Qué centrocampista francés con coleta formó una pareja inolvidable en el doble pivote junto a Patrick Vieira en el doblete de 1998?","opts":["Emmanuel Petit","Gilles Grimandi","Mathieu Flamini"],"ans":0,"exp":"Emmanuel Petit — semanas después marcaría también el tercer gol de Francia en la final del Mundial de 1998.","iso":"2027-08-02","dayNum":214},{"d":"03-08","t":"efemeride","tag":"Efeméride · 3 de agosto de 1999","title":"Fichaje de Thierry Henry","body":"El Arsenal pagó 11 millones de libras a la Juventus por un joven extremo francés de 21 años que acabaría convirtiéndose en el mejor futbolista de la historia del club.","iso":"2027-08-03","dayNum":215},{"d":"04-08","t":"quien","tag":"¿Quién soy?","clues":["Llegué en 1987 procedente del Wimbledon y defendí el lateral izquierdo del Arsenal durante 13 temporadas.","Disputé 584 partidos oficiales formando parte de la legendaria defensa de los cuatro de atrás junto a Dixon, Adams y Bould.","Tenía un potente disparo con la zurda que dejó golazos memorables desde fuera del área."],"ans":"Nigel Winterburn","iso":"2027-08-04","dayNum":216},{"d":"05-08","t":"frase","tag":"Frase · Mikel Arteta","title":"Estar a la altura","quote":"La historia de este club se escribió con valentía; nuestra obligación es estar a la altura cada vez que nos ponemos esta camiseta.","author":"Mikel Arteta","body":"Mensaje al vestuario antes de iniciar la temporada.","iso":"2027-08-05","dayNum":217},{"d":"06-08","t":"efemeride","tag":"Efeméride · 6 de agosto de 2023","title":"Community Shield ante el Manchester City","body":"Un disparo desviado de Leandro Trossard en el minuto 101 forzó los penaltis en Wembley, donde el Arsenal venció 4-1 para conquistar su 17ª Supercopa inglesa.","iso":"2027-08-06","dayNum":218},{"d":"07-08","t":"curiosidad","tag":"Curiosidad · Community Shield","title":"17 Supercopas en las vitrinas","body":"El Arsenal ha conquistado la FA Community Shield en 17 ocasiones, situándose como el segundo club más laureado en la historia de este trofeo por detrás únicamente del Manchester United.","iso":"2027-08-07","dayNum":219},{"d":"08-08","t":"trivia","tag":"Trivia Gunner","q":"¿Qué futbolista marcó un doblete en su debut en la Premier League con el Arsenal ante el Everton en Goodison Park en agosto de 2009 (1-6)?","opts":["Thomas Vermaelen","Cesc Fàbregas","Eduardo da Silva"],"ans":1,"exp":"Cesc Fàbregas — aquel día también marcó Thomas Vermaelen en su estreno como central gunner.","iso":"2027-08-08","dayNum":220},{"d":"09-08","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Girondins de Burdeos en 2000 como el fichaje más caro del Arsenal hasta ese momento.","Gané dos ligas y dos FA Cups en Londres, formando parte de los Invencibles.","Mi gol en Old Trafford en mayo de 2002 nos proclamó campeones de la Premier League en casa del Manchester United."],"ans":"Sylvain Wiltord","iso":"2027-08-09","dayNum":221},{"d":"10-08","t":"frase","tag":"Frase · Arsène Wenger","title":"La magia de este deporte","quote":"Cuando ves jugar bien al fútbol, sientes que la vida merece la pena; esa es la magia de este deporte.","author":"Arsène Wenger","body":"Sobre la emoción pura del juego ofensivo.","iso":"2027-08-10","dayNum":222},{"d":"11-08","t":"trivia","tag":"Trivia Gunner","q":"¿Qué dorsal llevó Bukayo Saka en sus primeras apariciones con el primer equipo antes de recibir el número 7 en 2020?","opts":["77","87","99"],"ans":0,"exp":"77 — debutó con ese número alto de canterano en la Europa League de 2018.","iso":"2027-08-11","dayNum":223},{"d":"12-08","t":"curiosidad","tag":"Curiosidad · Metro de Londres","title":"La estación «Arsenal»","body":"En 1932, el técnico Herbert Chapman consiguió que el Ayuntamiento de Londres cambiara el nombre de la estación de metro Gillespie Road por el de Arsenal, convirtiéndolo en el único club inglés con una parada de metro con su propio nombre.","iso":"2027-08-12","dayNum":224},{"d":"13-08","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Chelsea en enero de 2023 aportando experiencia, pausa y liderazgo al vestuario.","Soy campeón de Europa con club y selección, llevo el dorsal 20 y destaco por mi precisión en el pase.","Un disparo mío desde fuera del área en el tiempo añadido ante el Aston Villa provocó el autogol de Emiliano Martínez para una victoria épica."],"ans":"Jorginho","iso":"2027-08-13","dayNum":225},{"d":"14-08","t":"trivia","tag":"Trivia Gunner","q":"¿Qué delantero gabonés alcanzó los 50 goles en la Premier League más rápido que ningún otro jugador en la historia del Arsenal (en solo 79 partidos)?","opts":["Pierre-Emerick Aubameyang","Thierry Henry","Robin van Persie"],"ans":0,"exp":"Pierre-Emerick Aubameyang — superó incluso la marca de Thierry Henry, que necesitó 83 encuentros.","iso":"2027-08-14","dayNum":226},{"d":"15-08","t":"frase","tag":"Frase · Mikel Arteta","title":"Pedir la pelota bajo presión","quote":"En los momentos de máxima presión es cuando se ve realmente quién quiere la pelota y quién lidera al equipo.","author":"Mikel Arteta","body":"Personalidad competitiva en los partidos grandes.","iso":"2027-08-15","dayNum":227},{"d":"16-08","t":"curiosidad","tag":"Curiosidad · Goleadores","title":"Cuatro Botas de Oro","body":"Thierry Henry ganó la Bota de Oro de la Premier League en cuatro ocasiones (2001-02, 2003-04, 2004-05 y 2005-06), un récord absoluto en el campeonato inglés que mantuvo en solitario durante casi dos décadas.","iso":"2027-08-16","dayNum":228},{"d":"17-08","t":"efemeride","tag":"Efeméride · 17 de agosto de 1977","title":"Nacimiento de Thierry Henry","body":"En Les Ulis (Francia) nació «Tití», leyenda absoluta del Arsenal, máximo goleador histórico del club con 228 tantos y símbolo eterno de la era dorada de Highbury.","iso":"2027-08-17","dayNum":229},{"d":"18-08","t":"quien","tag":"¿Quién soy?","clues":["Me formé en Hale End, llevé el dorsal 10 heredado de Dennis Bergkamp y Mesut Özil, y desperté la ilusión del Emirates en una época difícil.","Mi irrupción en el Boxing Day de 2020 ante el Chelsea cambió el rumbo del proyecto de Mikel Arteta.","Los aficionados nos cantaban juntos a Bukayo Saka y a mí al ritmo de «Rockin' All Over the World»."],"ans":"Emile Smith Rowe","iso":"2027-08-18","dayNum":230},{"d":"19-08","t":"efemeride","tag":"Efeméride · 19 de agosto de 2006","title":"Primer partido oficial en el Emirates","body":"En la primera jornada de la Premier League 2006-07, el Arsenal empató 1-1 ante el Aston Villa con un gol tardío de Gilberto Silva en el minuto 84.","iso":"2027-08-19","dayNum":231},{"d":"20-08","t":"trivia","tag":"Trivia Gunner","q":"¿Qué defensa central belga fue capitán del Arsenal entre 2012 y 2014 y marcó cinco goles en sus primeros cinco partidos de liga con el club?","opts":["Thomas Vermaelen","Jan Vertonghen","Toby Alderweireld"],"ans":0,"exp":"Thomas Vermaelen — recibió el apodo de «Verminator» por su potente llegada al área.","iso":"2027-08-20","dayNum":232},{"d":"21-08","t":"frase","tag":"Frase · Arsène Wenger","title":"Jugar bonito y ganar","quote":"Nunca dejes que nadie te diga que no se puede jugar bonito y ganar al mismo tiempo; nosotros demostramos que ambas cosas van de la mano.","author":"Arsène Wenger","body":"El legado eterno de los Invencibles.","iso":"2027-08-21","dayNum":233},{"d":"22-08","t":"efemeride","tag":"Efeméride · 22 de agosto de 2004","title":"Remontada épica: Arsenal 5-3 Middlesbrough","body":"Tras ir perdiendo 1-3 en Highbury en el minuto 54, los Gunners anotaron cuatro goles en apenas 19 minutos (Henry, Bergkamp, Pirès y Reyes) para igualar el récord histórico de 42 partidos invictos del Nottingham Forest.","iso":"2027-08-22","dayNum":234},{"d":"23-08","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Atlético de Madrid en octubre de 2020 y llevo el dorsal 5 en el centro del campo.","Soy internacional ghanés y destaco por mi giro bajo presión y mi potente disparo lejano.","Abrí el marcador con un espectacular golazo desde fuera del área en el derbi del norte de Londres de octubre de 2022 ante el Tottenham."],"ans":"Thomas Partey","iso":"2027-08-23","dayNum":235},{"d":"24-08","t":"curiosidad","tag":"Curiosidad · Invencibles","title":"539 días sin perder en liga","body":"La racha de 49 partidos invictos en liga del Arsenal duró exactamente 539 días: comenzó el 7 de mayo de 2003 con un 6-1 ante el Southampton y terminó el 24 de octubre de 2004.","iso":"2027-08-24","dayNum":236},{"d":"25-08","t":"efemeride","tag":"Efeméride · 25 de agosto de 2004","title":"43 partidos invictos: récord histórico","body":"Con una contundente victoria por 0-3 ante el Blackburn Rovers en Ewood Park (goles de Henry, Fàbregas y Reyes), el Arsenal alcanzó los 43 partidos consecutivos sin perder en liga, superando el récord histórico del Nottingham Forest de Brian Clough.","iso":"2027-08-25","dayNum":237},{"d":"26-08","t":"trivia","tag":"Trivia Gunner","q":"¿Qué futbolista ostenta el récord del gol más rápido de la historia del Arsenal en la Champions League (a los 20,07 segundos ante el PSV en 2002)?","opts":["Thierry Henry","Gilberto Silva","Theo Walcott"],"ans":1,"exp":"Gilberto Silva — el mediocentro brasileño batió todos los registros europeos del club en Eindhoven.","iso":"2027-08-26","dayNum":238},{"d":"27-08","t":"frase","tag":"Frase · Mikel Arteta","title":"95 minutos muy largos","quote":"El Emirates tiene que ser un lugar donde los rivales sientan desde el calentamiento que van a pasar 95 minutos muy largos.","author":"Mikel Arteta","body":"Convertir el estadio en un fortín inexpugnable.","iso":"2027-08-27","dayNum":239},{"d":"28-08","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente de la Real Sociedad en el verano de 2024 tras conquistar la Eurocopa con España.","Llevo el dorsal 23, domino el juego aéreo en ambas áreas y formé parte de la cantera de Osasuna.","Debuté marcando ante el Liverpool en el Emirates en octubre de 2024 y llegué incluso a actuar de emergencia como delantero centro."],"ans":"Mikel Merino","iso":"2027-08-28","dayNum":240},{"d":"29-08","t":"efemeride","tag":"Efeméride · 29 de agosto de 2020","title":"Community Shield ante el Liverpool","body":"Menos de un mes después de ganar la FA Cup, el Arsenal conquistó también la Supercopa en Wembley tras empatar 1-1 y vencer 5-4 en los penaltis al campeón de liga.","iso":"2027-08-29","dayNum":241},{"d":"30-08","t":"curiosidad","tag":"Curiosidad · Equipaciones","title":"El talismán amarillo y azul","body":"Aunque el rojo y blanco son intocables en casa, el color histórico más tradicional de las equipaciones visitantes del Arsenal es el amarillo con detalles azul marino, colores con los que el club ganó las memorables finales de FA Cup de 1971 y 1979 y la liga en Anfield en 1989.","iso":"2027-08-30","dayNum":242},{"d":"31-08","t":"efemeride","tag":"Efeméride · 31 de agosto de 2011","title":"El cierre de mercado que trajo a Arteta","body":"En el último día del mercado estival, el Arsenal fichó a Mikel Arteta, Per Mertesacker, André Santos y Yossi Benayoun, incorporaciones clave para enderezar la temporada y sentar el vínculo eterno de Arteta con el club.","iso":"2027-08-31","dayNum":243},{"d":"01-09","t":"trivia","tag":"Trivia Gunner","q":"¿Qué entrenador dirigió al Arsenal en las conquistas de los títulos de liga de 1989 y 1991?","opts":["Terry Neill","George Graham","Don Howe"],"ans":1,"exp":"George Graham — exjugador del club y arquitecto de la célebre defensa gunner de finales de los 80 y principios de los 90.","iso":"2027-09-01","dayNum":244},{"d":"02-09","t":"frase","tag":"Frase · Arsène Wenger","title":"Clase y tradición","quote":"Lo que hace especial a este club es su clase, su respeto por las tradiciones y su valentía para mirar siempre hacia adelante.","author":"Arsène Wenger","body":"Los valores institucionales del Arsenal.","iso":"2027-09-02","dayNum":245},{"d":"03-09","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Bolonia en julio de 2024 tras brillar en la Eurocopa con la selección italiana.","Soy zurdo, llevo el dorsal 33 y puedo jugar tanto de central como de lateral izquierdo incorporándome al ataque.","En mi primer partido como titular en Premier League marqué un auténtico golazo por la escuadra ante el Manchester City en el Etihad Stadium."],"ans":"Riccardo Calafiori","iso":"2027-09-03","dayNum":246},{"d":"04-09","t":"curiosidad","tag":"Curiosidad · Emirates","title":"The Armoury Store","body":"En el exterior del Emirates Stadium se encuentra The Armoury Store, la tienda oficial insignia del club, bautizada así en homenaje a los orígenes armamentísticos de los fundadores de Dial Square en 1886.","iso":"2027-09-04","dayNum":247},{"d":"05-09","t":"efemeride","tag":"Efeméride · 5 de septiembre de 2001","title":"Nacimiento de Bukayo Saka","body":"Nacido en Ealing (Londres) y formado en Hale End desde los siete años, Saka se ha convertido en el emblema moderno del Arsenal y uno de los mejores extremos del fútbol mundial.","iso":"2027-09-05","dayNum":248},{"d":"06-09","t":"efemeride","tag":"Efeméride · 6 de septiembre de 1913","title":"El estreno oficial de Highbury","body":"El Arsenal disputó su primer partido oficial en su nueva casa del norte de Londres venciendo 2-1 al Leicester Fosse; Tommy Winship tuvo el honor de marcar el primer gol en la historia del estadio.","iso":"2027-09-06","dayNum":249},{"d":"07-09","t":"trivia","tag":"Trivia Gunner","q":"¿Cuál es el significado exacto en español del lema latino del Arsenal «Victoria Concordia Crescit»?","opts":["La victoria nace de la armonía","Siempre hacia la victoria","Unidos en la gloria"],"ans":0,"exp":"La victoria nace de la armonía — lema presente en el escudo desde 1949.","iso":"2027-09-07","dayNum":250},{"d":"08-09","t":"quien","tag":"¿Quién soy?","clues":["Me formé en Hale End junto a Ethan Nwaneri y debuté en el primer equipo en la temporada 2024-25 con el dorsal 49.","Aunque en categorías inferiores jugaba como centrocampista, Mikel Arteta me consolidó como lateral izquierdo con gran salida de balón.","En mi primer partido como titular en Champions League fui clave en la victoria ante el Mónaco en el Emirates."],"ans":"Myles Lewis-Skelly","iso":"2027-09-08","dayNum":251},{"d":"09-09","t":"frase","tag":"Frase · Mikel Arteta","title":"60.000 personas como un corazón","quote":"No hay sensación comparable a ver a 60.000 personas empujando al equipo como si fueran un solo corazón.","author":"Mikel Arteta","body":"Sobre la comunión en las grandes noches del Emirates.","iso":"2027-09-09","dayNum":252},{"d":"10-09","t":"efemeride","tag":"Efeméride · 10 de septiembre de 1985","title":"Nacimiento de Laurent Koscielny","body":"El central francés disputó nueve temporadas con la camiseta del Arsenal, siendo pieza clave en tres conquistas de la FA Cup (2014, 2015 y 2017).","iso":"2027-09-10","dayNum":253},{"d":"11-09","t":"curiosidad","tag":"Curiosidad · Récord de asistencia","title":"73.295 espectadores en Highbury","body":"El récord histórico de asistencia en Highbury se registró el 9 de marzo de 1935 en un partido de liga ante el Sunderland, al que acudieron 73.295 espectadores antes de que los estadios ingleses pasaran a tener todos sus asientos numerados.","iso":"2027-09-11","dayNum":254},{"d":"12-09","t":"trivia","tag":"Trivia Gunner","q":"¿Qué delantero francés marcó 105 goles oficiales con el Arsenal entre 2012 y 2018?","opts":["Thierry Henry","Olivier Giroud","Alexandre Lacazette"],"ans":1,"exp":"Olivier Giroud — ocupó el puesto 18 en la lista histórica de goleadores del club.","iso":"2027-09-12","dayNum":255},{"d":"13-09","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Southampton en 2021 y me gané al Emirates con mis celebraciones apasionadas frente a la grada rival.","Gané el premio a la Parada de la Temporada en la Premier League 2022-23 por mi intervención ante el Bournemouth.","Fui portero titular inglés con el dorsal 1 antes de la llegada de David Raya."],"ans":"Aaron Ramsdale","iso":"2027-09-13","dayNum":256},{"d":"14-09","t":"frase","tag":"Frase · Arsène Wenger","title":"Jugar simple a gran velocidad","quote":"El fútbol es simple, pero lo más difícil es jugar simple con velocidad y precisión.","author":"Arsène Wenger","body":"La clave táctica del fútbol de toque rápido.","iso":"2027-09-14","dayNum":257},{"d":"15-09","t":"trivia","tag":"Trivia Gunner","q":"¿Contra qué club marcó Thierry Henry su famoso gol de espaldas levantando el balón y voleando a la media vuelta en Highbury en octubre de 2000?","opts":["Manchester United","Chelsea","Liverpool"],"ans":0,"exp":"Manchester United — batió a su compatriota Fabien Barthez en una victoria por 1-0.","iso":"2027-09-15","dayNum":258},{"d":"16-09","t":"curiosidad","tag":"Curiosidad · Invencibles","title":"Solidez en los finales de partido","body":"Durante toda la temporada invicta 2003-04, el Arsenal jamás fue por detrás en el marcador durante los últimos 20 minutos de ningún partido de Premier League.","iso":"2027-09-16","dayNum":259},{"d":"17-09","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Lille en 2019 como el fichaje más caro del club hasta entonces (72 millones de libras).","Llevé el dorsal 19, era zurdo y marqué dos golazos de falta directa en los minutos finales ante el Vitória de Guimarães en Europa League.","Gané la FA Cup de 2020 asistiendo a Pierre-Emerick Aubameyang en la final de Wembley."],"ans":"Nicolas Pépé","iso":"2027-09-17","dayNum":260},{"d":"18-09","t":"efemeride","tag":"Efeméride · 18 de septiembre de 1974","title":"Nacimiento de Sol Campbell","body":"El imponente central inglés protagonizó en 2001 uno de los fichajes más impactantes de la historia de la Premier al cruzar el norte de Londres desde el Tottenham para ganar dos ligas y tres FA Cups con el Arsenal.","iso":"2027-09-18","dayNum":261},{"d":"19-09","t":"efemeride","tag":"Efeméride · 19 de septiembre de 1963","title":"Nacimiento de David Seaman","body":"Conocido como «Safe Hands», defendió la portería del Arsenal durante 13 años inolvidables y conquistó nueve grandes trofeos con el club.","iso":"2027-09-19","dayNum":262},{"d":"20-09","t":"efemeride","tag":"Efeméride · 20 de septiembre de 1998","title":"Debut soñado de Freddie Ljungberg","body":"En un Highbury vibrante ante el Manchester United (3-0), el joven extremo sueco entró desde el banquillo y apenas cinco minutos después picó el balón sobre Peter Schmeichel para sellar la goleada.","iso":"2027-09-20","dayNum":263},{"d":"21-09","t":"efemeride","tag":"Efeméride · 21 de septiembre de 2003","title":"La «Batalla de Old Trafford» (0-0)","body":"En uno de los partidos más tensos de la era Premier, el Arsenal resistió con diez hombres tras la expulsión de Vieira y sobrevivió a un penalti lanzado al larguero por Ruud van Nistelrooy en el minuto 90, manteniendo intacto su camino invicto.","iso":"2027-09-21","dayNum":264},{"d":"22-09","t":"efemeride","tag":"Efeméride · 22 de septiembre de 1996","title":"Nombramiento oficial de Arsène Wenger","body":"El club anunció oficialmente al técnico francés procedente del Nagoya Grampus Eight japonés como su nuevo entrenador, cambiando para siempre el fútbol inglés.","iso":"2027-09-22","dayNum":265},{"d":"23-09","t":"trivia","tag":"Trivia Gunner","q":"¿Qué dorsal lució Martin Ødegaard durante sus primeros meses cedido en el Arsenal en 2021 antes de pasar al número 8?","opts":["10","11","21"],"ans":1,"exp":"11 — heredó el dorsal 8 en el verano de 2021 al fichar en propiedad.","iso":"2027-09-23","dayNum":266},{"d":"24-09","t":"frase","tag":"Frase · Mikel Arteta","title":"El rugido del último minuto","quote":"Cuando ganas en los últimos minutos en casa, ese ruido que se produce en el estadio es algo que se te queda grabado para toda la vida.","author":"Mikel Arteta","body":"Evocando las victorias agónicas en el Emirates.","iso":"2027-09-24","dayNum":267},{"d":"25-09","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Oporto en 2022 y llevo el dorsal 21 jugando como mediapunta zurdo.","Soy portugués y destaco por mi golpeo de balón desde media distancia y mi visión del último pase.","Marqué un golazo por toda la escuadra ante el Brentford en mi primera titularidad en Premier League en septiembre de 2022."],"ans":"Fábio Vieira","iso":"2027-09-25","dayNum":268},{"d":"26-09","t":"curiosidad","tag":"Curiosidad · Highbury","title":"Parcelas del césped para la afición","body":"El césped de Highbury era tan famoso por su cuidado impecable que los jardineros del club llegaron a recibir premios nacionales todos los años, y cuando el estadio cerró en 2006 se vendieron parcelas cuadradas del césped original como recuerdo oficial a los aficionados.","iso":"2027-09-26","dayNum":269},{"d":"27-09","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador anotó un hat-trick en la victoria por 4-1 ante el Tottenham en la prórroga de la Copa de la Liga en White Hart Lane en septiembre de 2010?","opts":["Samir Nasri","Andrey Arshavin","Henri Lansbury"],"ans":0,"exp":"Samir Nasri — convirtió dos penaltis en la prórroga tras goles iniciales de Lansbury y Arshavin.","iso":"2027-09-27","dayNum":270},{"d":"28-09","t":"efemeride","tag":"Efeméride · 28 de septiembre de 1996","title":"Hat-trick de Ian Wright ante Wenger","body":"Días antes de asumir oficialmente el banquillo, Arsène Wenger observó desde la grada de Highbury cómo Ian Wright firmaba tres goles en la victoria por 4-1 frente al Sheffield Wednesday.","iso":"2027-09-28","dayNum":271},{"d":"29-09","t":"frase","tag":"Frase · Arsène Wenger","title":"El éxito compartido","quote":"El secreto de un gran equipo es que cada jugador sienta que el éxito de su compañero es también su propio éxito.","author":"Arsène Wenger","body":"Cohesión y generosidad dentro del grupo.","iso":"2027-09-29","dayNum":272},{"d":"30-09","t":"trivia","tag":"Trivia Gunner","q":"¿Contra qué rival logró el Arsenal su mayor goleada en la historia de la Champions League (7-0 en octubre de 2007)?","opts":["Slavia de Praga","Ludogorets","Braga"],"ans":0,"exp":"Slavia de Praga — con dobletes de Cesc Fàbregas y Theo Walcott en el Emirates Stadium.","iso":"2027-09-30","dayNum":273},{"d":"01-10","t":"efemeride","tag":"Efeméride · 1 de octubre de 1996","title":"Comienza la era Arsène Wenger","body":"El técnico francés asumió oficialmente su cargo en Highbury, iniciando una revolución en los métodos de entrenamiento, nutrición y estilo de juego que transformaría para siempre al Arsenal y al fútbol inglés.","iso":"2027-10-01","dayNum":274},{"d":"02-10","t":"trivia","tag":"Trivia Gunner","q":"¿Qué guardameta polaco del Arsenal ganó el Guante de Oro de la Premier League en la temporada 2013-14?","opts":["Łukasz Fabiański","Wojciech Szczęsny","Vito Mannone"],"ans":1,"exp":"Wojciech Szczęsny — compartió el galardón con Petr Čech tras dejar su portería a cero en 16 encuentros.","iso":"2027-10-02","dayNum":275},{"d":"03-10","t":"quien","tag":"¿Quién soy?","clues":["Llegué cedido desde el Real Madrid en enero de 2021 y fiché en propiedad ese mismo verano.","Llevo el dorsal 8, soy zurdo y dirijo la presión y la creación de juego como capitán del equipo.","Soy noruego y fui elegido Jugador de la Temporada del Arsenal en 2022-23 y 2023-24."],"ans":"Martin Ødegaard","iso":"2027-10-03","dayNum":276},{"d":"04-10","t":"efemeride","tag":"Efeméride · 4 de octubre de 1980","title":"Nacimiento de Tomáš Rosický","body":"El talentoso centrocampista checo disputó 246 partidos con el Arsenal durante diez temporadas, dejando goles inolvidables en derbis ante el Tottenham y dos FA Cups en su palmarés.","iso":"2027-10-04","dayNum":277},{"d":"05-10","t":"curiosidad","tag":"Curiosidad · Highbury","title":"Pioneros en calefacción subterránea","body":"En 1964, Highbury se convirtió en uno de los primeros estadios de Inglaterra en instalar un sistema de calefacción subterránea bajo el césped para evitar la suspensión de partidos por heladas invernales.","iso":"2027-10-05","dayNum":278},{"d":"06-10","t":"frase","tag":"Frase · Arsène Wenger","title":"Fidelidad a los principios","quote":"La calidad de un equipo se mide por su capacidad para mantener sus principios incluso en los momentos más difíciles.","author":"Arsène Wenger","body":"Convicción estilística bajo máxima exigencia.","iso":"2027-10-06","dayNum":279},{"d":"07-10","t":"trivia","tag":"Trivia Gunner","q":"¿Cuántos goles marcó Cliff Bastin con el Arsenal, manteniéndose como máximo goleador histórico del club durante 58 años (1939–1997)?","opts":["158","178","198"],"ans":1,"exp":"178 goles oficiales — superado primero por Ian Wright en 1997 y después por Thierry Henry en 2005.","iso":"2027-10-07","dayNum":280},{"d":"08-10","t":"quien","tag":"¿Quién soy?","clues":["Me formé en Hale End y debuté en la Premier League con apenas 16 años y 256 días en 2008.","Con 19 años di una exhibición histórica en el centro del campo ante el Barcelona de Guardiola en el Emirates en febrero de 2011.","Lucí el dorsal 10 y gané dos FA Cups con el club de mi vida antes de pasar a entrenar en su cantera."],"ans":"Jack Wilshere","iso":"2027-10-08","dayNum":281},{"d":"09-10","t":"curiosidad","tag":"Curiosidad · Emirates","title":"Los puentes Ken Friar y Danny Fiszman","body":"Dos de las pasarelas peatonales que dan acceso al Emirates Stadium llevan el nombre de figuras históricas de los despachos del club: el Puente Ken Friar (histórico dirigente durante más de siete décadas) y el Puente Danny Fiszman (directivo clave en la construcción del estadio).","iso":"2027-10-09","dayNum":282},{"d":"10-10","t":"efemeride","tag":"Efeméride · 10 de octubre de 1966","title":"Nacimiento de Tony Adams","body":"Nacido en Romford, defendió exclusivamente la camiseta del Arsenal durante toda su carrera profesional (1983–2002), ganando 10 grandes trofeos y el eterno apelativo de «Mr. Arsenal».","iso":"2027-10-10","dayNum":283},{"d":"11-10","t":"frase","tag":"Frase · Mikel Arteta","title":"Compromiso en cada balón dividido","quote":"No podemos pedir perfección cada día, pero sí podemos exigir compromiso absoluto en cada balón dividido.","author":"Mikel Arteta","body":"El mínimo innegociable en cada partido.","iso":"2027-10-11","dayNum":284},{"d":"12-10","t":"efemeride","tag":"Efeméride · 12 de octubre de 1996","title":"Primer partido dirigido por Wenger (0-2)","body":"El Arsenal se impuso por 0-2 al Blackburn Rovers en Ewood Park gracias a un doblete de Ian Wright en el estreno oficial del técnico alsaciano en el banquillo.","iso":"2027-10-12","dayNum":285},{"d":"13-10","t":"trivia","tag":"Trivia Gunner","q":"¿Contra qué equipo marcó Dennis Bergkamp su icónico gol girando alrededor del defensa Nikos Dabizas en marzo de 2002?","opts":["Sunderland","Newcastle United","Aston Villa"],"ans":1,"exp":"Newcastle United — elegido posteriormente como el mejor gol de los primeros 25 años de la Premier League.","iso":"2027-10-13","dayNum":286},{"d":"14-10","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Brentford en 2023 y luzco el dorsal 1 en la portería del Emirates.","Soy internacional español, campeón de la Eurocopa 2024 y destaco por mi juego con los pies y mis reflejos en los centros laterales.","Gané el Guante de Oro de la Premier League en mis dos primeras temporadas como guardameta gunner."],"ans":"David Raya","iso":"2027-10-14","dayNum":287},{"d":"15-10","t":"efemeride","tag":"Efeméride · 15 de octubre de 1988","title":"Nacimiento de Mesut Özil","body":"El genio alemán disputó 254 partidos con el Arsenal entre 2013 y 2021, repartiendo 77 asistencias y conquistando tres títulos de FA Cup.","iso":"2027-10-15","dayNum":288},{"d":"16-10","t":"curiosidad","tag":"Curiosidad · Invencibles","title":"15 porterías a cero en la temporada invicta","body":"Durante la campaña liguera invicta de 2003-04, la defensa liderada por Jens Lehmann, Sol Campbell y Kolo Touré dejó la portería a cero en 15 de los 38 partidos disputados.","iso":"2027-10-16","dayNum":289},{"d":"17-10","t":"frase","tag":"Frase · Arsène Wenger","title":"Más allá de las estadísticas","quote":"El fútbol moderno intenta explicarlo todo con números, pero la emoción de un estadio lleno sigue siendo algo imposible de medir.","author":"Arsène Wenger","body":"Sobre la dimensión emocional del fútbol.","iso":"2027-10-17","dayNum":290},{"d":"18-10","t":"efemeride","tag":"Efeméride · 18 de octubre de 2005","title":"Thierry Henry hace historia en Praga","body":"Tras salir desde el banquillo ante el Sparta de Praga en la Champions League (0-2), Henry marcó dos goles con los que igualó y superó los 185 tantos de Ian Wright para convertirse en el máximo goleador histórico del Arsenal.","iso":"2027-10-18","dayNum":291},{"d":"19-10","t":"trivia","tag":"Trivia Gunner","q":"¿Qué dorsal lució el centrocampista francés Samir Nasri durante su etapa en el Arsenal (2008–2011)?","opts":["7","8","11"],"ans":1,"exp":"8 — tras su salida en 2011 lo heredó Mikel Arteta.","iso":"2027-10-19","dayNum":292},{"d":"20-10","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Cardiff City en 2008 con solo 17 años y superé una gravísima fractura de pierna en 2010.","Soy centrocampista galés, llevé los dorsales 16 y 8, y tuve una llegada letal al área rival.","Marqué el gol decisivo en dos finales de FA Cup en Wembley (2014 ante el Hull City y 2017 ante el Chelsea)."],"ans":"Aaron Ramsey","iso":"2027-10-20","dayNum":293},{"d":"21-10","t":"curiosidad","tag":"Curiosidad · Highbury","title":"El busto de Sir Jacob Epstein","body":"El busto de bronce de Herbert Chapman, esculpido en 1934 por el renombrado artista Sir Jacob Epstein, presidió durante décadas los salones de mármol de Highbury y hoy recibe a jugadores y visitantes en la entrada principal del Emirates Stadium.","iso":"2027-10-21","dayNum":294},{"d":"22-10","t":"efemeride","tag":"Efeméride · 22 de octubre de 1949","title":"Nacimiento de Arsène Wenger","body":"En Estrasburgo nació el entrenador más longevo y laureado de la historia moderna del Arsenal, conquistador de tres títulos de Premier League y siete FA Cups.","iso":"2027-10-22","dayNum":295},{"d":"23-10","t":"frase","tag":"Frase · Mikel Arteta","title":"Fidelidad al plan","quote":"Cuando un equipo cree de verdad en lo que hace, ningún obstáculo durante el partido puede sacarlo de su plan.","author":"Mikel Arteta","body":"Resiliencia táctica ante la adversidad.","iso":"2027-10-23","dayNum":296},{"d":"24-10","t":"efemeride","tag":"Efeméride · 24 de octubre de 2004","title":"Fin de los 49 partidos invictos","body":"Tras 49 partidos consecutivos de liga sin conocer la derrota, el Arsenal cayó por 2-0 ante el Manchester United en Old Trafford en un encuentro marcado por la polémica arbitral, cerrando la mayor serie invicta en la historia de la máxima categoría inglesa.","iso":"2027-10-24","dayNum":297},{"d":"25-10","t":"trivia","tag":"Trivia Gunner","q":"¿Qué futbolista brasileño del Arsenal anotó cuatro goles en un mismo partido de Copa de la Liga ante el Liverpool en Anfield en enero de 2007 (3-6)?","opts":["Gilberto Silva","Júlio Baptista","Denílson"],"ans":1,"exp":"Júlio Baptista — curiosamente, aquel día también falló un penalti.","iso":"2027-10-25","dayNum":298},{"d":"26-10","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Mónaco en 1997 por petición expresa de Arsène Wenger, quien ya me había dirigido allí.","Era un centrocampista zurdo elegante, con coleta rubia, que formó una sociedad inolvidable con Patrick Vieira.","Gané el doblete de Liga y FA Cup en mi primera temporada en Highbury (1997-98) antes de ganar el Mundial con Francia ese verano."],"ans":"Emmanuel Petit","iso":"2027-10-26","dayNum":299},{"d":"27-10","t":"curiosidad","tag":"Curiosidad · Emirates","title":"La casa europea de Brasil","body":"Además de los partidos del Arsenal, el Emirates Stadium se convirtió entre 2006 y 2018 en la segunda casa europea de la selección absoluta de Brasil, albergando ocho encuentros internacionales de la Canarinha.","iso":"2027-10-27","dayNum":300},{"d":"28-10","t":"frase","tag":"Frase · Arsène Wenger","title":"Escalera y ascensor","quote":"La confianza se sube por la escalera, peldaño a peldaño, pero puede bajar por el ascensor en un segundo.","author":"Arsène Wenger","body":"Una de las metáforas más célebres del técnico francés.","iso":"2027-10-28","dayNum":301},{"d":"29-10","t":"efemeride","tag":"Efeméride · 29 de octubre de 1973","title":"Nacimiento de Robert Pirès","body":"El elegante extremo francés disputó 284 partidos y marcó 84 goles con el Arsenal entre 2000 y 2006, siendo votado por los aficionados como el sexto mejor jugador de la historia del club.","iso":"2027-10-29","dayNum":302},{"d":"30-10","t":"efemeride","tag":"Efeméride · 30 de octubre de 2012","title":"Remontada surrealista: Reading 5-7 Arsenal","body":"Tras ir perdiendo 4-0 en el minuto 37 en Copa de la Liga, los Gunners protagonizaron una remontada histórica impulsada por un hat-trick de Theo Walcott y goles de Giroud, Koscielny y Chamakh en la prórroga.","iso":"2027-10-30","dayNum":303},{"d":"31-10","t":"trivia","tag":"Trivia Gunner","q":"¿Qué delantero del Arsenal marcó el gol de la victoria en la final de la Recopa de Europa de 1994 ante el Parma?","opts":["Ian Wright","Alan Smith","Kevin Campbell"],"ans":1,"exp":"Alan Smith — conectó una volea precisa con la zurda desde el borde del área en el minuto 20.","iso":"2027-10-31","dayNum":304},{"d":"01-11","t":"curiosidad","tag":"Curiosidad · Primer trofeo","title":"La primera conquista: FA Cup 1930","body":"El primer gran título nacional en las vitrinas del Arsenal fue la FA Cup de 1930, conquistada en Wembley tras derrotar 2-0 al Huddersfield Town con tantos de Alex James y Jack Lambert bajo la dirección de Herbert Chapman.","iso":"2027-11-01","dayNum":305},{"d":"02-11","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Manchester City en julio de 2022 y heredé el dorsal número 9.","Soy delantero internacional brasileño y celebro mis goles haciendo el gesto de una llamada telefónica.","Mi llegada junto a Zinchenko elevó de inmediato la mentalidad ganadora del vestuario de Mikel Arteta."],"ans":"Gabriel Jesus","iso":"2027-11-02","dayNum":306},{"d":"03-11","t":"efemeride","tag":"Efeméride · 3 de noviembre de 1963","title":"Nacimiento de Ian Wright","body":"Fichado con casi 28 años, «Wrighty» se convirtió en leyenda absoluta de Highbury con 185 goles en 288 partidos y un carisma eterno.","iso":"2027-11-03","dayNum":307},{"d":"04-11","t":"trivia","tag":"Trivia Gunner","q":"¿Qué entrenador dirigió al Arsenal entre 1966 y 1976 y conquistó el primer doblete de la historia del club en 1971?","opts":["Bertie Mee","Billy Wright","Terry Neill"],"ans":0,"exp":"Bertie Mee — había sido fisioterapeuta del club antes de asumir el banquillo.","iso":"2027-11-04","dayNum":308},{"d":"05-11","t":"frase","tag":"Frase · Mikel Arteta","title":"Dominar cada fase","quote":"En este club no basta con jugar bien veinte minutos; tenemos que dominar cada fase del partido con personalidad.","author":"Mikel Arteta","body":"Control total con y sin balón.","iso":"2027-11-05","dayNum":309},{"d":"06-11","t":"curiosidad","tag":"Curiosidad · Highbury","title":"Siete gunners titulares con Inglaterra","body":"En noviembre de 1934, Highbury acogió el célebre partido internacional entre Inglaterra e Italia conocido como la «Batalla de Highbury», en el que siete futbolistas del Arsenal formaron parte del once titular inglés (récord histórico para un mismo club).","iso":"2027-11-06","dayNum":310},{"d":"07-11","t":"quien","tag":"¿Quién soy?","clues":["Soy un mediapunta zurdo irlandés considerado uno de los futbolistas con más clase que jamás jugó en Highbury.","Debuté con el primer equipo en 1973 y conquisté la FA Cup de 1979 asistiendo en el gol decisivo ante el Manchester United.","Tras mi retirada regresé al club para dirigir durante años la academia juvenil del Arsenal."],"ans":"Liam Brady","iso":"2027-11-07","dayNum":311},{"d":"08-11","t":"trivia","tag":"Trivia Gunner","q":"¿Qué delantero marcó el primer hat-trick oficial en la historia del Emirates Stadium en septiembre de 2007 ante el Derby County (5-0)?","opts":["Robin van Persie","Emmanuel Adebayor","Eduardo da Silva"],"ans":1,"exp":"Emmanuel Adebayor — firmó tres goles en aquella goleada liguera.","iso":"2027-11-08","dayNum":312},{"d":"09-11","t":"frase","tag":"Frase · Arsène Wenger","title":"Mover el balón más rápido","quote":"Cuando tienes el balón, debes hacer que corra más rápido que el rival; esa es la esencia del juego colectivo.","author":"Arsène Wenger","body":"Principio elemental del juego de posición y pase.","iso":"2027-11-09","dayNum":313},{"d":"10-11","t":"efemeride","tag":"Efeméride · 10 de noviembre de 1969","title":"Nacimiento de Jens Lehmann","body":"El guardameta alemán disputó los 38 partidos de la temporada invicta 2003-04 y estableció el récord histórico de 10 encuentros consecutivos sin encajar gol en la Champions League 2005-06.","iso":"2027-11-10","dayNum":314},{"d":"11-11","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Ajax en julio de 2023 y llevo el dorsal 12 en la defensa gunner.","Puedo actuar con igual solvencia como lateral derecho, lateral izquierdo o defensa central.","Soy internacional neerlandés y tengo un hermano gemelo llamado Quinten que también es futbolista profesional."],"ans":"Jurriën Timber","iso":"2027-11-11","dayNum":315},{"d":"12-11","t":"curiosidad","tag":"Curiosidad · Camisetas","title":"Solo el cañón en el pecho (1967–1978)","body":"Entre 1967 y 1978, el Arsenal prescindió de su escudo completo en la camiseta titular para lucir únicamente la silueta minimalista de un cañón bordado en el pecho.","iso":"2027-11-12","dayNum":316},{"d":"13-11","t":"efemeride","tag":"Efeméride · 13 de noviembre de 2004","title":"Locura en el derbi: Tottenham 4-5 Arsenal","body":"En el partido con más goles en la historia de los derbis del norte de Londres en Premier League, los Gunners se impusieron en White Hart Lane con tantos de Henry, Lauren, Vieira, Ljungberg y Pirès.","iso":"2027-11-13","dayNum":317},{"d":"14-11","t":"trivia","tag":"Trivia Gunner","q":"¿Qué defensa español del Arsenal abrió el marcador en la victoria por 1-2 ante el Manchester United en Old Trafford en los cuartos de final de la FA Cup de 2015?","opts":["Héctor Bellerín","Nacho Monreal","Mikel Arteta"],"ans":1,"exp":"Nacho Monreal — Danny Welbeck anotó posteriormente el gol de la clasificación a semifinales.","iso":"2027-11-14","dayNum":318},{"d":"15-11","t":"frase","tag":"Frase · Mikel Arteta","title":"Forjar la unión en los días grises","quote":"La unión de este vestuario se construye en los días grises, cuando toca trabajar duro lejos de los focos.","author":"Mikel Arteta","body":"Sobre la cohesión del grupo durante el invierno inglés.","iso":"2027-11-15","dayNum":319},{"d":"16-11","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Inter de Milán en febrero de 1999 con una medalla de oro olímpica y una Champions en mi palmarés.","Medía 1,97 m, llevaba el dorsal 25 y poseía una técnica impropia de mi altura.","Firmé uno de los hat-tricks más recordados de la Premier League remontando un 2-0 ante el Chelsea en Stamford Bridge en octubre de 1999."],"ans":"Nwankwo Kanu","iso":"2027-11-16","dayNum":320},{"d":"17-11","t":"curiosidad","tag":"Curiosidad · Emirates","title":"El trofeo invicto en la galería","body":"En la galería de trofeos del Emirates Stadium se exhibe de forma permanente el trofeo especial de oro macizo otorgado por la Premier League al Arsenal tras completar invicto la temporada 2003-04.","iso":"2027-11-17","dayNum":321},{"d":"18-11","t":"trivia","tag":"Trivia Gunner","q":"¿En qué competición disputó el Arsenal el primer partido europeo oficial de su historia en septiembre de 1963?","opts":["Copa de Europa","Copa de Ferias","Recopa de Europa"],"ans":1,"exp":"Copa de Ferias — venció 1-7 a domicilio al Staevnet de Copenhague.","iso":"2027-11-18","dayNum":322},{"d":"19-11","t":"frase","tag":"Frase · Arsène Wenger","title":"Hasta dónde quieres llegar","quote":"Lo importante no es de dónde vienes, sino hasta dónde estás dispuesto a llegar cada día en el campo de entrenamiento.","author":"Arsène Wenger","body":"Mentalidad de superación personal.","iso":"2027-11-19","dayNum":323},{"d":"20-11","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Mallorca en el año 2000 tras haber ganado el oro olímpico con Camerún.","Me reconvertí de centrocampista a lateral derecho indiscutible de los Invencibles.","Mis compañeros y la afición admiraban mi fiabilidad absoluta desde el punto de penalti."],"ans":"Lauren","iso":"2027-11-20","dayNum":324},{"d":"21-11","t":"curiosidad","tag":"Curiosidad · Dorsal 10","title":"Los dueños del número 10","body":"A lo largo de las últimas décadas, el mítico dorsal 10 del Arsenal ha tenido dueños tan dispares como iconos ofensivos de la talla de Dennis Bergkamp, Robin van Persie, Jack Wilshere, Mesut Özil y Emile Smith Rowe, además de una curiosa etapa en la espalda del central francés William Gallas.","iso":"2027-11-21","dayNum":325},{"d":"22-11","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador del Arsenal ganó el prestigioso premio Golden Boy al mejor futbolista joven de Europa en 2006?","opts":["Theo Walcott","Cesc Fàbregas","Robin van Persie"],"ans":1,"exp":"Cesc Fàbregas — brilló en la Champions League 2005-06 con apenas 18 años.","iso":"2027-11-22","dayNum":326},{"d":"23-11","t":"frase","tag":"Frase · Mikel Arteta","title":"Orgullo de afición","quote":"Queremos que cada aficionado que venga al estadio o nos vea desde casa se sienta orgulloso de la valentía de este equipo.","author":"Mikel Arteta","body":"El compromiso con los seguidores de todo el mundo.","iso":"2027-11-23","dayNum":327},{"d":"24-11","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Olympique de Lyon en 2017 como el fichaje récord del club hasta ese momento y lucí el dorsal 9.","Fui elegido Jugador de la Temporada del Arsenal en 2018-19 y ejercí como capitán en mi última campaña en Londres.","Marqué 71 goles con la camiseta gunner y celebraba mis tantos imitando el gesto de tocar una flauta."],"ans":"Alexandre Lacazette","iso":"2027-11-24","dayNum":328},{"d":"25-11","t":"efemeride","tag":"Efeméride · 25 de noviembre de 2003","title":"Exhibición en San Siro: Inter 1-5 Arsenal","body":"Tras haber caído 0-3 en Highbury semanas antes, los Gunners firmaron una de las mayores exhibiciones europeas de su historia con doblete de Thierry Henry y goles de Ljungberg, Edu y Pirès.","iso":"2027-11-25","dayNum":329},{"d":"26-11","t":"curiosidad","tag":"Curiosidad · Highbury","title":"El reloj de Smith of Derby","body":"El emblemático reloj situado hoy en el exterior del Emirates Stadium fue fabricado por la histórica firma inglesa Smith of Derby en 1930 y presidió durante 76 años la grada sur de Highbury.","iso":"2027-11-26","dayNum":330},{"d":"27-11","t":"trivia","tag":"Trivia Gunner","q":"¿Qué portero del Arsenal detuvo dos lanzamientos en la tanda de penaltis de las semifinales de la FA Cup de 2014 ante el Wigan Athletic en Wembley?","opts":["Wojciech Szczęsny","Łukasz Fabiański","Emiliano Martínez"],"ans":1,"exp":"Łukasz Fabiański — fue el guardameta titular de aquella campaña copera que terminó con título en Wembley.","iso":"2027-11-27","dayNum":331},{"d":"28-11","t":"quien","tag":"¿Quién soy?","clues":["Me formé en la cantera del club tras llegar desde Polonia siendo adolescente y defendí la portería del primer equipo en 181 partidos.","Gané el Guante de Oro de la Premier League en 2013-14 y dos FA Cups (2014 y 2015).","Tras mi paso por el Arsenal brillé durante años en la Juventus antes de salir del retiro para fichar por el FC Barcelona."],"ans":"Wojciech Szczęsny","iso":"2027-11-28","dayNum":332},{"d":"29-11","t":"frase","tag":"Frase · Arsène Wenger","title":"El talento al servicio del grupo","quote":"El fútbol es un deporte colectivo donde el talento individual solo brilla de verdad cuando se pone al servicio del grupo.","author":"Arsène Wenger","body":"Armonía colectiva sobre el césped.","iso":"2027-11-29","dayNum":333},{"d":"30-11","t":"trivia","tag":"Trivia Gunner","q":"¿Contra qué equipo logró el Arsenal su primera victoria oficial en el Emirates Stadium en septiembre de 2006 (3-0)?","opts":["Sheffield United","Reading","Watford"],"ans":0,"exp":"Sheffield United — goles de William Gallas, Phil Jagielka en propia puerta y Thierry Henry.","iso":"2027-11-30","dayNum":334},{"d":"01-12","t":"curiosidad","tag":"Curiosidad · Origen del nombre","title":"El reloj de sol de Dial Square","body":"El nombre original del club en 1886, Dial Square, se debió al reloj de sol (sundial) situado sobre la puerta de entrada del taller de la fábrica de municiones Royal Arsenal en Woolwich donde trabajaban sus fundadores.","iso":"2027-12-01","dayNum":335},{"d":"02-12","t":"efemeride","tag":"Efeméride · 2 de diciembre de 2018","title":"Remontada eléctrica: Arsenal 4-2 Tottenham","body":"En un Emirates Stadium ensordecedor, los Gunners remontaron en la segunda mitad con doblete de Aubameyang, un gol de Lacazette y el estreno goleador del uruguayo Lucas Torreira.","iso":"2027-12-02","dayNum":336},{"d":"03-12","t":"quien","tag":"¿Quién soy?","clues":["Llegué en enero de 2018 desde el Borussia Dortmund y gané la Bota de Oro de la Premier League en la temporada 2018-19.","Lucí el dorsal 14, fui capitán del primer equipo y celebraba mis goles con volteretas acrobáticas.","Marqué los dos goles de la remontada ante el Chelsea en la final de la FA Cup de 2020 en Wembley."],"ans":"Pierre-Emerick Aubameyang","iso":"2027-12-03","dayNum":337},{"d":"04-12","t":"trivia","tag":"Trivia Gunner","q":"¿Qué dos jugadores marcaron los goles del Arsenal en la final de la FA Cup de 1998 ante el Newcastle United en Wembley (2-0)?","opts":["Dennis Bergkamp y Ian Wright","Marc Overmars y Nicolas Anelka","Ray Parlour y Patrick Vieira"],"ans":1,"exp":"Marc Overmars y Nicolas Anelka — certificaron el segundo doblete de la historia del club.","iso":"2027-12-04","dayNum":338},{"d":"05-12","t":"frase","tag":"Frase · Mikel Arteta","title":"Crear recuerdos eternos","quote":"Cada partido en este club es una oportunidad para crear recuerdos que nuestros aficionados llevarán consigo toda la vida.","author":"Mikel Arteta","body":"Sobre la responsabilidad de emocionar a la grada.","iso":"2027-12-05","dayNum":339},{"d":"06-12","t":"curiosidad","tag":"Curiosidad · Récord goleador","title":"91 goles en una misma Premier League","body":"En la temporada 2023-24 de la Premier League, el Arsenal igualó el récord histórico del club de más goles anotados en una misma campaña liguera con 91 tantos en 38 jornadas (igualando la marca de 1930-31 y 1952-53).","iso":"2027-12-06","dayNum":340},{"d":"07-12","t":"quien","tag":"¿Quién soy?","clues":["Llegué a la cantera gunner en 2011 procedente del FC Barcelona y me convertí en uno de los laterales derechos más veloces de Europa.","Disputé 239 partidos con el primer equipo y conquisté tres FA Cups (2015, 2017 y 2020).","Llevé primero el dorsal 24 y luego el número 2 antes de regresar a España para jugar en el Real Betis."],"ans":"Héctor Bellerín","iso":"2027-12-07","dayNum":341},{"d":"08-12","t":"trivia","tag":"Trivia Gunner","q":"¿Qué futbolista marcó un hat-trick en la victoria por 4-1 ante el Galatasaray en Estambul en diciembre de 2014 en la Champions League?","opts":["Lukas Podolski","Aaron Ramsey","Danny Welbeck"],"ans":1,"exp":"Aaron Ramsey — incluido un espectacular zapatazo de volea con la zurda desde casi 30 metros.","iso":"2027-12-08","dayNum":342},{"d":"09-12","t":"efemeride","tag":"Efeméride · 9 de diciembre de 2011","title":"Leyendas inmortalizadas en bronce","body":"Como acto central del 125º aniversario del club, el Arsenal descubrió en la explanada del Emirates Stadium las estatuas de Herbert Chapman, Tony Adams y Thierry Henry.","iso":"2027-12-09","dayNum":343},{"d":"10-12","t":"frase","tag":"Frase · Arsène Wenger","title":"Despertar emociones","quote":"Lo que queda de tu paso por un club no son solo los trofeos en la vitrina, sino la emoción que despertaste en la gente.","author":"Arsène Wenger","body":"El verdadero legado de una era.","iso":"2027-12-10","dayNum":344},{"d":"11-12","t":"efemeride","tag":"Efeméride · 11 de diciembre de 1886","title":"El primer partido de la historia (6-0)","body":"Bajo el nombre fundacional de Dial Square, el equipo disputó su primer encuentro en un terreno embarrado de la Isla de los Perros (Londres), goleando por 6-0 al Eastern Wanderers.","iso":"2027-12-11","dayNum":345},{"d":"12-12","t":"quien","tag":"¿Quién soy?","clues":["Jugué 528 partidos oficiales como lateral derecho del Arsenal entre 1966 y 1980, siendo capitán en varias finales.","Formé parte del histórico equipo del doblete de 1971 y gané también la FA Cup de 1979.","Tras retirarme fui durante 16 años (1996–2012) la inseparable mano derecha de Arsène Wenger en el banquillo."],"ans":"Pat Rice","iso":"2027-12-12","dayNum":346},{"d":"13-12","t":"efemeride","tag":"Efeméride · 13 de diciembre de 1984","title":"Nacimiento de Santi Cazorla","body":"El genio asturiano disputó 180 partidos con el Arsenal entre 2012 y 2018, conquistando dos FA Cups y ganándose para siempre el cántico de «Ooh, Santi Cazorla» en el Emirates.","iso":"2027-12-13","dayNum":347},{"d":"14-12","t":"trivia","tag":"Trivia Gunner","q":"¿Cuántos títulos de la Copa de la Liga inglesa (EFL Cup) ha conquistado el Arsenal a lo largo de su historia?","opts":["2","4","6"],"ans":0,"exp":"2 títulos — logrados en 1987 ante el Liverpool y en 1993 ante el Sheffield Wednesday, ambos con George Graham como técnico.","iso":"2027-12-14","dayNum":348},{"d":"15-12","t":"curiosidad","tag":"Curiosidad · Emirates","title":"Inclinación máxima para estar encima del césped","body":"El anillo superior del Emirates Stadium se construyó con la inclinación máxima permitida por la normativa británica de seguridad para que los espectadores de las filas más altas tengan sensación de cercanía total al césped.","iso":"2027-12-15","dayNum":349},{"d":"16-12","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Leicester City en 1987 y gané dos Botas de Oro de la liga inglesa con el Arsenal (1989 y 1991).","Marqué el primer gol en la histórica noche de Anfield en mayo de 1989 y el único tanto de la final de la Recopa de 1994.","Anoté 115 goles con el club y llevo décadas siendo una de las voces más reconocibles de Sky Sports."],"ans":"Alan Smith","iso":"2027-12-16","dayNum":350},{"d":"17-12","t":"efemeride","tag":"Efeméride · 17 de diciembre de 1998","title":"Nacimiento de Martin Ødegaard","body":"En Drammen (Noruega) nació el capitán moderno del Arsenal, faro creativo del centro del campo gunner.","iso":"2027-12-17","dayNum":351},{"d":"18-12","t":"frase","tag":"Frase · Mikel Arteta","title":"El mayor privilegio","quote":"No hay mayor privilegio que defender este escudo cada fin de semana delante de nuestra gente.","author":"Mikel Arteta","body":"Orgullo de representar al Arsenal.","iso":"2027-12-18","dayNum":352},{"d":"19-12","t":"efemeride","tag":"Efeméride · 19 de diciembre","title":"Cumpleaños doble en el Emirates","body":"En esta misma fecha nacieron dos futbolistas muy queridos por la afición gunner: el atacante chileno Alexis Sánchez (19 de diciembre de 1988) y el central brasileño Gabriel Magalhães (19 de diciembre de 1997).","iso":"2027-12-19","dayNum":353},{"d":"20-12","t":"efemeride","tag":"Efeméride · 20 de diciembre de 2019","title":"El regreso de Mikel Arteta al banquillo","body":"El Arsenal anunció oficialmente la contratación de su excapitán como entrenador del primer equipo, dando inicio a la reconstrucción competitiva del club.","iso":"2027-12-20","dayNum":354},{"d":"21-12","t":"trivia","tag":"Trivia Gunner","q":"¿Qué jugador anotó el gol más rápido del Arsenal en la historia de la Premier League (a los 20 segundos de partido ante el QPR en mayo de 2013)?","opts":["Theo Walcott","Alexis Sánchez","Bukayo Saka"],"ans":0,"exp":"Theo Walcott — batió al guardameta Robert Green nada más sacar de centro.","iso":"2027-12-21","dayNum":355},{"d":"22-12","t":"quien","tag":"¿Quién soy?","clues":["Me formé en Hale End y ostento el récord absoluto de ser el jugador más joven en debutar en la historia de la Premier League (con 15 años y 181 días).","Soy mediapunta o extremo derecho zurdo y luzco el dorsal 53 (y posteriormente el 22).","En la temporada 2024-25 irrumpí con fuerza en el primer equipo marcando golazos tanto en Premier como en Champions League."],"ans":"Ethan Nwaneri","iso":"2027-12-22","dayNum":356},{"d":"23-12","t":"curiosidad","tag":"Curiosidad · Navidad en Highbury","title":"Fútbol el propio día de Navidad","body":"Hasta finales de los años 50 era habitual disputar partidos oficiales de liga inglesa el propio 25 de diciembre (día de Navidad) y volver a enfrentarse al mismo rival al día siguiente en el Boxing Day.","iso":"2027-12-23","dayNum":357},{"d":"24-12","t":"frase","tag":"Frase · Arsène Wenger","title":"Este club es una familia","quote":"Cuando miras lo que hemos construido juntos a lo largo de los años, entiendes que este club es una familia.","author":"Arsène Wenger","body":"Mensaje navideño sobre el espíritu gunner.","iso":"2027-12-24","dayNum":358},{"d":"25-12","t":"curiosidad","tag":"Curiosidad · Especial Navidad","title":"Los jerséis navideños solidarios","body":"Cada mes de diciembre, la plantilla del primer equipo del Arsenal protagoniza la tradicional campaña benéfica de los jerséis navideños rojiblancos para recaudar fondos destinados a proyectos comunitarios de la Arsenal Foundation.","iso":"2027-12-25","dayNum":359},{"d":"26-12","t":"efemeride","tag":"Efeméride · 26 de diciembre de 2020","title":"El Boxing Day que encendió la chispa (3-1)","body":"Ante el Chelsea en el Emirates, los jóvenes Bukayo Saka y Emile Smith Rowe lideraron un triunfo inolvidable con goles de Lacazette, un libre directo de Xhaka y una vaselina mágica de Saka.","iso":"2027-12-26","dayNum":360},{"d":"27-12","t":"trivia","tag":"Trivia Gunner","q":"¿Qué futbolista terminó como máximo goleador del Arsenal en la temporada 2023-24 entre todas las competiciones con 20 tantos?","opts":["Kai Havertz","Bukayo Saka","Leandro Trossard"],"ans":1,"exp":"Bukayo Saka — lideró además al equipo en asistencias esa misma campaña.","iso":"2027-12-27","dayNum":361},{"d":"28-12","t":"quien","tag":"¿Quién soy?","clues":["Llegué procedente del Exeter City en 1929 siendo apenas un adolescente y me convertí en leyenda absoluta bajo Herbert Chapman.","Gané cinco títulos de liga y dos FA Cups durante los gloriosos años 30 en Highbury.","Fui el máximo goleador histórico del Arsenal durante 58 años con 178 tantos."],"ans":"Cliff Bastin","iso":"2027-12-28","dayNum":362},{"d":"29-12","t":"frase","tag":"Frase · Mikel Arteta","title":"Siempre hay un siguiente nivel","quote":"El hambre por mejorar nunca se detiene; siempre hay un siguiente nivel al que podemos llevar a este equipo.","author":"Mikel Arteta","body":"Mirando hacia los grandes objetivos del nuevo año.","iso":"2027-12-29","dayNum":363},{"d":"30-12","t":"curiosidad","tag":"Curiosidad · Récord en la élite","title":"Más de un siglo sin descender","body":"El Arsenal ostenta el récord absoluto del fútbol inglés de permanencia ininterrumpida en la máxima categoría: lleva compitiendo sin descenso en Primera División desde 1919, más de un siglo consecutivo en la élite.","iso":"2027-12-30","dayNum":364},{"d":"31-12","t":"frase","tag":"Frase · Arsène Wenger","title":"¡Victoria Concordia Crescit!","quote":"Cuando amas el fútbol y amas a este club, cada año nuevo es una nueva oportunidad para soñar en grande juntos. ¡Victoria Concordia Crescit!","author":"Arsène Wenger","body":"Despedida del año 2027 con el lema eterno del Arsenal.","iso":"2027-12-31","dayNum":365}];
+
+    const STORAGE_KEY = "arsenal_calendar_2027_v1";
+    const MONTHS_ES = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+    const MONTHS_SHORT = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+    const WEEKDAYS_ES = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+    const ICONS = {
+      trivia: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      efemeride: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+      quien: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      frase: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      curiosidad: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      lockSmall: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>',
+      share: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>'
+    };
+
+    const TIERS = [
+      {
+        level: "Nivel I · Carnet Gunner",
+        name: "Canterano de Hale End",
+        sub: "Dando los primeros toques en la academia",
+        minPts: 0,
+        minDone: 0,
+        nextPts: 220,
+        svg: '<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16 4L26 8V16C26 22.2 21.7 26.8 16 29C10.3 26.8 6 22.2 6 16V8L16 4Z" stroke="#8E929F" stroke-width="1.8" fill="#141519"/><text x="16" y="19" text-anchor="middle" fill="#F3EFE6" font-family="Barlow Condensed, sans-serif" font-size="9" font-weight="800" letter-spacing="0.5">HE</text></svg>'
+      },
+      {
+        level: "Nivel II · Carnet Gunner",
+        name: "Promesa del Primer Equipo",
+        sub: "Convocado con los mayores en el Emirates",
+        minPts: 220,
+        minDone: 30,
+        nextPts: 700,
+        svg: '<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16 4L26 8V16C26 22.2 21.7 26.8 16 29C10.3 26.8 6 22.2 6 16V8L16 4Z" stroke="#DB0007" stroke-width="1.8" fill="#1F0B0D"/><path d="M11 16H21" stroke="#F3EFE6" stroke-width="2"/><circle cx="14" cy="18.5" r="2.2" stroke="#C5A059" stroke-width="1.5"/></svg>'
+      },
+      {
+        level: "Nivel III · Carnet Gunner",
+        name: "Titular del North Bank",
+        sub: "Fijo en el once de gala del Emirates",
+        minPts: 700,
+        minDone: 90,
+        nextPts: 1400,
+        svg: '<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16 4L26 8V16C26 22.2 21.7 26.8 16 29C10.3 26.8 6 22.2 6 16V8L16 4Z" stroke="#F3EFE6" stroke-width="1.8" fill="#DB0007"/><path d="M10 15.5H22" stroke="#F3EFE6" stroke-width="2.2"/><circle cx="13.5" cy="18.5" r="2.5" fill="#0C0D0F" stroke="#F3EFE6" stroke-width="1.5"/></svg>'
+      },
+      {
+        level: "Nivel IV · Carnet Gunner",
+        name: "Capitán de Highbury",
+        sub: "Líder indiscutible con el brazalete",
+        minPts: 1400,
+        minDone: 180,
+        nextPts: 2500,
+        svg: '<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16 3L27 7.5V16C27 22.8 22.2 27.6 16 30C9.8 27.6 5 22.8 5 16V7.5L16 3Z" stroke="#C5A059" stroke-width="2" fill="#DB0007"/><rect x="10" y="12" width="12" height="8" rx="1" fill="#0B2545" stroke="#C5A059" stroke-width="1.2"/><text x="16" y="18.5" text-anchor="middle" fill="#C5A059" font-family="Barlow Condensed, sans-serif" font-size="8" font-weight="800">CAPT</text></svg>'
+      },
+      {
+        level: "Nivel V · Carnet Gunner",
+        name: "Leyenda Invencible 03/04",
+        sub: "Inmortal en la historia del Arsenal FC",
+        minPts: 2500,
+        minDone: 300,
+        nextPts: null,
+        svg: '<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16 3L27 7.5V16C27 22.8 22.2 27.6 16 30C9.8 27.6 5 22.8 5 16V7.5L16 3Z" stroke="#C5A059" stroke-width="2.2" fill="#1C160B"/><path d="M12 10H20L19 17C18.6 19.2 13.4 19.2 13 17L12 10Z" fill="#C5A059"/><line x1="16" y1="18.5" x2="16" y2="22.5" stroke="#C5A059" stroke-width="2"/><line x1="12.5" y1="22.5" x2="19.5" y2="22.5" stroke="#C5A059" stroke-width="2"/></svg>'
+      }
+    ];
+
+    let state = loadState();
+    let previewMode = false;
+    let selectedIndex = 0;
+    let archiveMonth = 0;
+    let archiveFilter = "all";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            points: parsed.points || 0,
+            completed: parsed.completed || {},
+            triviaAnswers: parsed.triviaAnswers || {},
+            cluesRevealed: parsed.cluesRevealed || {},
+            whoSolved: parsed.whoSolved || {},
+            visitDates: parsed.visitDates || []
+          };
+        }
+      } catch (e) {}
+      return {
+        points: 0,
+        completed: {},
+        triviaAnswers: {},
+        cluesRevealed: {},
+        whoSolved: {},
+        visitDates: []
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getLocalTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getMaxUnlockedIndex() {
+      if (previewMode) return 364;
+      const todayISO = getLocalTodayISO();
+      if (todayISO < "2027-01-01") return -1;
+      if (todayISO >= "2027-12-31") return 364;
+      const idx = DAYS_DATA.findIndex(item => item.iso === todayISO);
+      return idx >= 0 ? idx : -1;
+    }
+
+    function getDefaultDayIndex() {
+      const todayISO = getLocalTodayISO();
+      if (todayISO < "2027-01-01") return 0;
+      if (todayISO > "2027-12-31") return 364;
+      const idx = DAYS_DATA.findIndex(item => item.iso === todayISO);
+      return idx >= 0 ? idx : 0;
+    }
+
+    function recordDailyVisit() {
+      const todayISO = getLocalTodayISO();
+      if (todayISO >= "2027-01-01" && todayISO <= "2027-12-31") {
+        if (!state.visitDates.includes(todayISO)) {
+          state.visitDates.push(todayISO);
+          state.visitDates.sort();
+          saveState();
+        }
+      }
+    }
+
+    function calculateStreak() {
+      const dates = state.visitDates;
+      if (!dates.length) return 0;
+      let streak = 1;
+      for (let i = dates.length - 1; i > 0; i--) {
+        const curr = new Date(dates[i] + "T12:00:00");
+        const prev = new Date(dates[i - 1] + "T12:00:00");
+        const diffDays = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) streak++;
+        else break;
+      }
+      return streak;
+    }
+
+    function getCurrentTier(pts, doneCount) {
+      let current = TIERS[0];
+      for (let i = 0; i < TIERS.length; i++) {
+        if (doneCount >= TIERS[i].minDone || pts >= TIERS[i].minPts) {
+          current = TIERS[i];
+        }
+      }
+      return current;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function updateHeaderStats() {
+      const doneCount = Object.keys(state.completed).length;
+      const streak = calculateStreak();
+      document.getElementById("statPoints").textContent = state.points;
+      document.getElementById("statStreak").textContent = `${streak} ${streak === 1 ? "DÍA" : "DÍAS"}`;
+      document.getElementById("statDone").textContent = `${doneCount}/365`;
+
+      const tier = getCurrentTier(state.points, doneCount);
+      document.getElementById("tierEmblem").innerHTML = tier.svg;
+      document.getElementById("tierLevel").textContent = tier.level;
+      document.getElementById("tierName").textContent = tier.name;
+      document.getElementById("tierSub").textContent = tier.sub;
+
+      if (tier.nextPts) {
+        const pct = Math.min(100, Math.max(4, Math.round(((state.points - tier.minPts) / (tier.nextPts - tier.minPts)) * 100)));
+        document.getElementById("tierNext").textContent = `Siguiente: ${tier.nextPts} pts`;
+        document.getElementById("tierProgress").style.width = `${pct}%`;
+      } else {
+        document.getElementById("tierNext").textContent = "Rango máximo";
+        document.getElementById("tierProgress").style.width = "100%";
+      }
+    }
+
+    function formatSpanishDate(isoStr) {
+      const dt = new Date(isoStr + "T12:00:00");
+      const wd = WEEKDAYS_ES[dt.getDay()];
+      const day = dt.getDate();
+      const month = MONTHS_ES[dt.getMonth()];
+      return `${wd}, ${day} de ${month} de 2027`;
+    }
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/ø/g, "o")
+        .replace(/æ/g, "ae")
+        .replace(/[^a-z0-9\s]/g, "")
+        .trim();
+    }
+
+    function isPlayerMatch(guessRaw, answerRaw) {
+      const guess = normalizeText(guessRaw);
+      const ans = normalizeText(answerRaw);
+      if (!guess || guess.length < 3) return false;
+      if (guess === ans) return true;
+      const parts = ans.split(/\s+/).filter(p => p.length >= 4);
+      return parts.some(part => guess === part || (guess.length >= 5 && ans.includes(guess)));
+    }
+
+    function renderDailyCard() {
+      const item = DAYS_DATA[selectedIndex];
+      const maxIdx = getMaxUnlockedIndex();
+      const isLocked = selectedIndex > maxIdx;
+      const container = document.getElementById("cardContainer");
+
+      document.getElementById("btnPrev").disabled = selectedIndex <= 0;
+      document.getElementById("btnNext").disabled = selectedIndex >= 364;
+
+      const dateLabel = formatSpanishDate(item.iso);
+      const paddedNum = String(item.dayNum).padStart(3, "0");
+
+      if (isLocked) {
+        container.innerHTML = `
+          <div class="ticket-stub">
+            <span class="ticket-date">${dateLabel}</span>
+            <span class="ticket-serial">N° ${paddedNum}/365</span>
+          </div>
+          <div class="locked-panel">
+            <div class="locked-emblem">${ICONS.lock}</div>
+            <h2>Tarjeta bloqueada hasta su jornada</h2>
+            <p>Esta página del almanaque se abrirá automáticamente el <strong>${dateLabel}</strong> al escanear tu tarjeta.</p>
+            <button class="today-btn" type="button" onclick="goToToday()">Volver a la jornada actual</button>
+          </div>
+        `;
+        return;
+      }
+
+      const isCompleted = !!state.completed[item.iso];
+      let badgeClass = "cat-efemeride";
+      let badgeSvg = ICONS.efemeride;
+      if (item.t === "trivia") { badgeClass = "cat-trivia"; badgeSvg = ICONS.trivia; }
+      else if (item.t === "quien") { badgeClass = "cat-quien"; badgeSvg = ICONS.quien; }
+      else if (item.t === "frase") { badgeClass = "cat-frase"; badgeSvg = ICONS.frase; }
+      else if (item.t === "curiosidad") { badgeClass = "cat-curiosidad"; badgeSvg = ICONS.curiosidad; }
+
+      let innerHTML = `
+        <div class="ticket-stub">
+          <span class="ticket-date">${dateLabel}</span>
+          <span class="ticket-serial">N° ${paddedNum}/365</span>
+        </div>
+        <div class="card-content">
+          <div class="cat-pill ${badgeClass}">${badgeSvg}<span>${item.tag}</span></div>
+      `;
+
+      if (item.t === "trivia") {
+        const chosen = state.triviaAnswers[item.iso];
+        const answered = chosen !== undefined;
+        const letters = ["A", "B", "C"];
+        const optsHTML = item.opts.map((opt, idx) => {
+          let cls = "trivia-opt";
+          if (answered) {
+            if (idx === item.ans) cls += " correct";
+            else if (idx === chosen) cls += " wrong";
+          }
+          return `
+            <button class="${cls}" type="button" ${answered ? "disabled" : ""} onclick="answerTrivia(${idx})">
+              <span class="trivia-key">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join("");
+
+        let feedbackHTML = "";
+        if (answered) {
+          const isRight = chosen === item.ans;
+          feedbackHTML = `
+            <div class="match-verdict ${isRight ? "win" : "miss"}">
+              <span class="verdict-head">${isRight ? "Gol por la escuadra · Respuesta correcta (+10 pts)" : "Al palo · La respuesta correcta era la " + letters[item.ans] + " (+3 pts)"}</span>
+              ${item.exp}
+            </div>
+            <div class="card-footer-actions">
+              <button class="btn-outline" type="button" onclick="shareCurrentCard()">${ICONS.share}<span>Compartir tarjeta</span></button>
+            </div>
+          `;
+        }
+
+        innerHTML += `
+          <h2 class="editorial-title">${item.q}</h2>
+          <div class="trivia-options">${optsHTML}</div>
+          ${feedbackHTML}
+        `;
+      } else if (item.t === "quien") {
+        const revealedCount = state.cluesRevealed[item.iso] || 1;
+        const solved = !!state.whoSolved[item.iso];
+        const totalClues = solved ? 3 : revealedCount;
+
+        let cluesHTML = "";
+        for (let c = 0; c < totalClues; c++) {
+          cluesHTML += `
+            <div class="dossier-clue">
+              <span class="dossier-clue-tag">Informe de scouting · Pista 0${c + 1}</span>
+              ${item.clues[c]}
+            </div>
+          `;
+        }
+        if (!solved && revealedCount < 3) {
+          cluesHTML += `
+            <div class="dossier-sealed">
+              ${ICONS.lockSmall}
+              <span>${3 - revealedCount} ${3 - revealedCount === 1 ? "pista adicional disponible" : "pistas adicionales disponibles"}</span>
+            </div>
+          `;
+        }
+
+        let controlsHTML = "";
+        if (!solved) {
+          const potentialPts = revealedCount === 1 ? 15 : (revealedCount === 2 ? 10 : 5);
+          controlsHTML = `
+            <form class="guess-row" onsubmit="submitWhoGuess(event)">
+              <input class="guess-input" id="whoInput" type="text" placeholder="Escribe el apellido o nombre..." autocomplete="off" />
+              <button class="btn-red" style="flex:0 0 auto; min-width:auto;" type="submit">Comprobar</button>
+            </form>
+            <div class="card-footer-actions">
+              ${revealedCount < 3 ? `<button class="btn-outline" type="button" onclick="revealNextClue()">Pedir pista 0${revealedCount + 1}</button>` : ""}
+              <button class="btn-outline" type="button" onclick="solveWhoAmI(false)">Revelar jugador (+${potentialPts} pts)</button>
+            </div>
+          `;
+        } else {
+          controlsHTML = `
+            <div class="player-revealed">
+              <div class="player-revealed-meta">${state.whoSolved[item.iso]}</div>
+              <h3>${item.ans}</h3>
+            </div>
+            <div class="card-footer-actions">
+              <button class="btn-outline" type="button" onclick="shareCurrentCard()">${ICONS.share}<span>Compartir tarjeta</span></button>
+            </div>
+          `;
+        }
+
+        innerHTML += `
+          <h2 class="editorial-title">Expediente Gunner: ¿Quién soy?</h2>
+          <div class="dossier-list">${cluesHTML}</div>
+          ${controlsHTML}
+        `;
+      } else if (item.t === "frase") {
+        innerHTML += `
+          <h2 class="editorial-title">${item.title}</h2>
+          <div class="pull-quote">
+            <div class="pull-quote-text">«${item.quote}»</div>
+            <div class="pull-quote-author">— ${item.author}</div>
+          </div>
+          <p class="editorial-body">${item.body}</p>
+          <div class="card-footer-actions">
+            <button class="btn-red ${isCompleted ? "completed" : ""}" type="button" onclick="markDayDone()">
+              ${isCompleted ? `${ICONS.check}<span>Jornada completada</span>` : `${ICONS.check}<span>Marcar como leído (+5 pts)</span>`}
+            </button>
+            <button class="btn-outline" type="button" onclick="shareCurrentCard()">${ICONS.share}<span>Compartir</span></button>
+          </div>
+        `;
+      } else {
+        innerHTML += `
+          <h2 class="editorial-title">${item.title}</h2>
+          <p class="editorial-body">${item.body}</p>
+          <div class="card-footer-actions">
+            <button class="btn-red ${isCompleted ? "completed" : ""}" type="button" onclick="markDayDone()">
+              ${isCompleted ? `${ICONS.check}<span>Jornada completada</span>` : `${ICONS.check}<span>Marcar como leído (+5 pts)</span>`}
+            </button>
+            <button class="btn-outline" type="button" onclick="shareCurrentCard()">${ICONS.share}<span>Compartir</span></button>
+          </div>
+        `;
+      }
+
+      innerHTML += `</div>`;
+      container.innerHTML = innerHTML;
+    }
+
+    function answerTrivia(optIndex) {
+      const item = DAYS_DATA[selectedIndex];
+      if (state.triviaAnswers[item.iso] !== undefined) return;
+      state.triviaAnswers[item.iso] = optIndex;
+      const isRight = optIndex === item.ans;
+      if (!state.completed[item.iso]) {
+        state.completed[item.iso] = true;
+        state.points += isRight ? 10 : 3;
+      }
+      saveState();
+      updateHeaderStats();
+      renderDailyCard();
+      showToast(isRight ? "Golazo · +10 pts sumados" : "Respuesta registrada · +3 pts");
+    }
+
+    function revealNextClue() {
+      const item = DAYS_DATA[selectedIndex];
+      const curr = state.cluesRevealed[item.iso] || 1;
+      if (curr < 3) {
+        state.cluesRevealed[item.iso] = curr + 1;
+        saveState();
+        renderDailyCard();
+      }
+    }
+
+    function submitWhoGuess(e) {
+      e.preventDefault();
+      const input = document.getElementById("whoInput");
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      const item = DAYS_DATA[selectedIndex];
+      if (isPlayerMatch(val, item.ans)) {
+        solveWhoAmI(true);
+      } else {
+        input.value = "";
+        input.placeholder = "No coincide, prueba otro nombre o pide pista...";
+        showToast("Ese no es — inténtalo de nuevo o pide pista");
+      }
+    }
+
+    function solveWhoAmI(byGuess) {
+      const item = DAYS_DATA[selectedIndex];
+      if (state.whoSolved[item.iso]) return;
+      const cluesUsed = state.cluesRevealed[item.iso] || 1;
+      const basePts = cluesUsed === 1 ? 15 : (cluesUsed === 2 ? 10 : 5);
+      const bonus = byGuess ? 5 : 0;
+      const earned = basePts + bonus;
+      state.whoSolved[item.iso] = byGuess
+        ? `Acertado con ${cluesUsed} pista${cluesUsed > 1 ? "s" : ""} (+${earned} pts)`
+        : `Revelado tras ${cluesUsed} pista${cluesUsed > 1 ? "s" : ""} (+${earned} pts)`;
+      if (!state.completed[item.iso]) {
+        state.completed[item.iso] = true;
+        state.points += earned;
+      }
+      saveState();
+      updateHeaderStats();
+      renderDailyCard();
+      showToast(byGuess ? `¡Acertaste! +${earned} pts` : `Jugador revelado · +${earned} pts`);
+    }
+
+    function markDayDone() {
+      const item = DAYS_DATA[selectedIndex];
+      if (state.completed[item.iso]) return;
+      state.completed[item.iso] = true;
+      state.points += 5;
+      saveState();
+      updateHeaderStats();
+      renderDailyCard();
+      showToast("Jornada completada · +5 pts");
+    }
+
+    function shareCurrentCard() {
+      const item = DAYS_DATA[selectedIndex];
+      let text = `Almanaque Gunner 2027 · Jornada ${String(item.dayNum).padStart(3, "0")}/365 (${item.d})\n`;
+      if (item.t === "frase") text += `«${item.quote}» — ${item.author}`;
+      else if (item.title) text += `${item.title}: ${item.body}`;
+      else if (item.q) text += `Trivia Gunner: ${item.q}`;
+      else text += `¿Quién soy? ${item.clues[0]}`;
+
+      if (navigator.share) {
+        navigator.share({ title: "Almanaque Gunner 2027", text }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast("Texto copiado al portapapeles"));
+      }
+    }
+
+    function goToToday() {
+      selectedIndex = getDefaultDayIndex();
+      archiveMonth = parseInt(DAYS_DATA[selectedIndex].iso.split("-")[1], 10) - 1;
+      switchTab("daily");
+      renderDailyCard();
+    }
+
+    function switchTab(tab) {
+      const isDaily = tab === "daily";
+      document.getElementById("tabDaily").classList.toggle("active", isDaily);
+      document.getElementById("tabArchive").classList.toggle("active", !isDaily);
+      document.getElementById("viewDaily").style.display = isDaily ? "block" : "none";
+      document.getElementById("viewArchive").style.display = isDaily ? "none" : "block";
+      if (!isDaily) renderArchive();
+    }
+
+    function renderArchive() {
+      const scroller = document.getElementById("monthScroller");
+      scroller.innerHTML = MONTHS_SHORT.map((m, idx) => `
+        <button class="month-btn ${idx === archiveMonth ? "active" : ""}" type="button" onclick="selectArchiveMonth(${idx})">${m}</button>
+      `).join("");
+
+      const monthStr = String(archiveMonth + 1).padStart(2, "0");
+      const monthDays = DAYS_DATA.filter(d => d.iso.startsWith(`2027-${monthStr}-`));
+      const maxIdx = getMaxUnlockedIndex();
+      const todayISO = getLocalTodayISO();
+
+      const grid = document.getElementById("daysGrid");
+      grid.innerHTML = monthDays.map(item => {
+        const idx = item.dayNum - 1;
+        const dayNumber = parseInt(item.iso.split("-")[2], 10);
+        const locked = idx > maxIdx;
+        const completed = !!state.completed[item.iso];
+        const isToday = item.iso === todayISO;
+
+        let matchesFilter = true;
+        if (archiveFilter !== "all") {
+          if (archiveFilter === "frase") matchesFilter = (item.t === "frase" || item.t === "curiosidad");
+          else matchesFilter = (item.t === archiveFilter);
+        }
+
+        let cls = "cal-cell";
+        if (locked) cls += " locked";
+        if (completed) cls += " completed";
+        if (isToday) cls += " today";
+        if (!matchesFilter) cls += " dimmed";
+
+        return `
+          <button class="${cls}" type="button" onclick="openDayFromArchive(${idx})" title="Día ${item.dayNum} · ${item.tag}">
+            <span>${locked ? ICONS.lockSmall : String(dayNumber).padStart(2, "0")}</span>
+            <span class="cal-dot dot-${item.t}"></span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectArchiveMonth(mIdx) {
+      archiveMonth = mIdx;
+      renderArchive();
+    }
+
+    function openDayFromArchive(idx) {
+      selectedIndex = idx;
+      switchTab("daily");
+      renderDailyCard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function togglePreviewMode() {
+      previewMode = !previewMode;
+      const btn = document.getElementById("btnTogglePreview");
+      btn.classList.toggle("active", previewMode);
+      btn.textContent = `Vista previa: ${previewMode ? "Activada (365 días)" : "Desactivada"}`;
+      renderDailyCard();
+      if (document.getElementById("viewArchive").style.display !== "none") {
+        renderArchive();
+      }
+      showToast(previewMode ? "Vista previa activada · 365 días abiertos" : "Bloqueo real por fecha activado");
+    }
+
+    function initCountdownIfPre2027() {
+      const todayISO = getLocalTodayISO();
+      const banner = document.getElementById("preBanner");
+      if (todayISO >= "2027-01-01") {
+        banner.style.display = "none";
+        return;
+      }
+      banner.style.display = "block";
+      const target = new Date("2027-01-01T00:00:00").getTime();
+
+      function tick() {
+        const now = Date.now();
+        const diff = Math.max(0, target - now);
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (selectedIndex > 0) {
+        selectedIndex--;
+        renderDailyCard();
+      }
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (selectedIndex < 364) {
+        selectedIndex++;
+        renderDailyCard();
+      }
+    });
+
+    document.getElementById("btnToday").addEventListener("click", goToToday);
+    document.getElementById("tabDaily").addEventListener("click", () => switchTab("daily"));
+    document.getElementById("tabArchive").addEventListener("click", () => switchTab("archive"));
+    document.getElementById("btnTogglePreview").addEventListener("click", togglePreviewMode);
+    document.getElementById("btnPrePreview").addEventListener("click", () => {
+      if (!previewMode) togglePreviewMode();
+      renderDailyCard();
+    });
+
+    document.querySelectorAll("#filterRow .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterRow .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        archiveFilter = btn.dataset.filter;
+        renderArchive();
+      });
+    });
+
+    recordDailyVisit();
+    selectedIndex = getDefaultDayIndex();
+    archiveMonth = parseInt(DAYS_DATA[selectedIndex].iso.split("-")[1], 10) - 1;
+    updateHeaderStats();
+    initCountdownIfPre2027();
+    renderDailyCard();
+  </script>
+</body>
+</html>
