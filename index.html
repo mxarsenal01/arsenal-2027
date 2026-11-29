@@ -157,27 +157,84 @@
       margin-top: 2px;
     }
 
-    /* Rank strip */
+    /* Rank strip + Avatar evolutivo */
     .rank-strip {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 12px;
       background: var(--card);
       border: 1px solid var(--border-gold);
-      border-radius: 12px;
-      padding: 8px 14px;
+      border-radius: 14px;
+      padding: 10px 14px;
       margin-bottom: 14px;
-      font-size: 0.78rem;
     }
 
-    .rank-strip span:first-child {
+    .rank-avatar {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .rank-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .rank-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .rank-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--muted);
     }
 
     .rank-badge {
       color: var(--gold);
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 0.92rem;
       letter-spacing: 0.02em;
+    }
+
+    .rank-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Fotografías de jugadores y partidos */
+    .card-photo-wrap {
+      margin: 12px 0 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .card-photo-wrap img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .card-photo-caption {
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 6px 10px;
+      background: rgba(10, 14, 23, 0.85);
+      text-align: right;
     }
 
     /* Pre-2027 Banner */
@@ -836,8 +893,12 @@
 
     <!-- Rank -->
     <div class="rank-strip">
-      <span>Rango actual:</span>
-      <span class="rank-badge" id="rankTitle">Canterano de Hale End</span>
+      <div class="rank-avatar" id="rankAvatar"></div>
+      <div class="rank-info">
+        <span class="rank-label">Rango actual</span>
+        <span class="rank-badge" id="rankTitle">Canterano de Hale End ⭐</span>
+        <span class="rank-sub" id="rankSub">Dando los primeros toques en la academia</span>
+      </div>
     </div>
 
     <!-- Pre-2027 Countdown Banner (shown automatically if current year < 2027) -->
@@ -991,14 +1052,6 @@
       return streak;
     }
 
-    function getRankName(pts, doneCount) {
-      if (doneCount >= 300 || pts >= 2500) return "Leyenda Invencible 🏆";
-      if (doneCount >= 180 || pts >= 1400) return "Capitán de Highbury 🎖️";
-      if (doneCount >= 90 || pts >= 700) return "Titular del Emirates ⚽";
-      if (doneCount >= 30 || pts >= 220) return "Promesa del Primer Equipo 🔴";
-      return "Canterano de Hale End ⭐";
-    }
-
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -1007,21 +1060,152 @@
       el._timer = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
-    function updateHeaderStats() {
-      const doneCount = Object.keys(state.completed).length;
-      const streak = calculateStreak();
-      document.getElementById("statPoints").textContent = state.points;
-      document.getElementById("statStreak").textContent = `${streak} 🔥`;
-      document.getElementById("statDone").textContent = `${doneCount}/365`;
-      document.getElementById("rankTitle").textContent = getRankName(state.points, doneCount);
-    }
-
     function formatSpanishDate(isoStr) {
       const dt = new Date(isoStr + "T12:00:00");
       const wd = WEEKDAYS_ES[dt.getDay()];
       const day = dt.getDate();
       const month = MONTHS_ES[dt.getMonth()].toLowerCase();
       return `${wd}, ${day} de ${month} de 2027`;
+    }
+
+// 1. AVATARES EVOLUTIVOS POR RANGO
+    const RANKS_DATA = [
+      {
+        minDone: 0, minPts: 0,
+        title: "Canterano de Hale End ⭐",
+        sub: "Dando los primeros toques en la academia",
+        svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#063672" stroke="#D4AF37" stroke-width="4"/><circle cx="50" cy="36" r="14" fill="#FDE1C3"/><path d="M24 86 C24 62, 76 62, 76 86" fill="#EF0107"/><text x="50" y="79" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800" font-family="sans-serif">HALE END</text></svg>`
+      },
+      {
+        minDone: 30, minPts: 220,
+        title: "Promesa del Primer Equipo 🔴",
+        sub: "Convocado con los mayores en el Emirates",
+        svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#EF0107" stroke="#FFFFFF" stroke-width="4"/><circle cx="50" cy="36" r="14" fill="#FDE1C3"/><path d="M22 88 C22 60, 78 60, 78 88" fill="#FFFFFF"/><path d="M34 62 L66 62 L70 88 L30 88 Z" fill="#EF0107"/></svg>`
+      },
+      {
+        minDone: 90, minPts: 700,
+        title: "Titular del Emirates ⚽",
+        sub: "Fijo en el once de gala gunner",
+        svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#063672" stroke="#EF0107" stroke-width="4"/><circle cx="50" cy="35" r="14" fill="#FDE1C3"/><path d="M22 88 C22 60, 78 60, 78 88" fill="#FFFFFF"/><path d="M34 62 L66 62 L70 88 L30 88 Z" fill="#EF0107"/><circle cx="72" cy="74" r="10" fill="#FFF" stroke="#0A0E17" stroke-width="2"/><circle cx="72" cy="74" r="3" fill="#0A0E17"/></svg>`
+      },
+      {
+        minDone: 180, minPts: 1400,
+        title: "Capitán de Highbury 🎖️",
+        sub: "Líder indiscutible con el brazalete",
+        svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#EF0107" stroke="#D4AF37" stroke-width="4"/><circle cx="50" cy="35" r="14" fill="#FDE1C3"/><path d="M22 88 C22 60, 78 60, 78 88" fill="#FFFFFF"/><path d="M34 62 L66 62 L70 88 L30 88 Z" fill="#EF0107"/><rect x="21" y="70" width="14" height="10" rx="2" fill="#D4AF37"/><text x="28" y="78" text-anchor="middle" fill="#0A0E17" font-size="8" font-weight="900" font-family="sans-serif">C</text></svg>`
+      },
+      {
+        minDone: 300, minPts: 2500,
+        title: "Leyenda Invencible 🏆",
+        sub: "Inmortal en la historia del Arsenal FC",
+        svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#D4AF37" stroke="#FFF3C4" stroke-width="4"/><polygon points="50,10 54,19 64,19 56,25 59,34 50,28 41,34 44,25 36,19 46,19" fill="#FFF"/><circle cx="50" cy="44" r="13" fill="#FDE1C3"/><path d="M24 90 C24 64, 76 64, 76 90" fill="#EF0107"/></svg>`
+      }
+    ];
+
+    function getRankInfo(pts, doneCount) {
+      for (let i = RANKS_DATA.length - 1; i >= 0; i--) {
+        if (doneCount >= RANKS_DATA[i].minDone || pts >= RANKS_DATA[i].minPts) {
+          return RANKS_DATA[i];
+        }
+      }
+      return RANKS_DATA[0];
+    }
+
+    function updateHeaderStats() {
+      const doneCount = Object.keys(state.completed).length;
+      const streak = calculateStreak();
+      const rank = getRankInfo(state.points, doneCount);
+      document.getElementById("statPoints").textContent = state.points;
+      document.getElementById("statStreak").textContent = `${streak} 🔥`;
+      document.getElementById("statDone").textContent = `${doneCount}/365`;
+      document.getElementById("rankTitle").textContent = rank.title;
+      document.getElementById("rankSub").textContent = rank.sub;
+      document.getElementById("rankAvatar").innerHTML = rank.svg;
+    }
+
+    // 2. SISTEMA DE FOTOGRAFÍAS (WIKIPEDIA API + FOTOS PROPIAS OPCIONALES)
+    // Si subes fotos a una carpeta "img/" en tu repo de GitHub, puedes vincularlas por fecha "DD-MM":
+    const CUSTOM_DAY_PHOTOS = {
+      // Ejemplo: "01-01": "./img/foto-regalo.jpg",
+      // Ejemplo: "26-05": "./img/anfield-1989.jpg"
+    };
+
+    const TOPIC_KEYWORDS = [
+      ["Thierry Henry", "Thierry Henry"], ["Dennis Bergkamp", "Dennis Bergkamp"],
+      ["Arsène Wenger", "Arsène Wenger"], ["Mikel Arteta", "Mikel Arteta"],
+      ["Bukayo Saka", "Bukayo Saka"], ["Martin Ødegaard", "Martin Ødegaard"],
+      ["Declan Rice", "Declan Rice"], ["William Saliba", "William Saliba"],
+      ["Gabriel Magalhães", "Gabriel Magalhães"], ["Gabriel Martinelli", "Gabriel Martinelli"],
+      ["Kai Havertz", "Kai Havertz"], ["David Raya", "David Raya"],
+      ["Tony Adams", "Tony Adams"], ["Ian Wright", "Ian Wright"],
+      ["Patrick Vieira", "Patrick Vieira"], ["Robert Pirès", "Robert Pirès"],
+      ["Freddie Ljungberg", "Freddie Ljungberg"], ["Sol Campbell", "Sol Campbell"],
+      ["Jens Lehmann", "Jens Lehmann"], ["David Seaman", "David Seaman"],
+      ["Cesc Fàbregas", "Cesc Fàbregas"], ["Santi Cazorla", "Santi Cazorla"],
+      ["Mesut Özil", "Mesut Özil"], ["Aaron Ramsey", "Aaron Ramsey"],
+      ["Alexis Sánchez", "Alexis Sánchez"], ["Pierre-Emerick Aubameyang", "Pierre-Emerick Aubameyang"],
+      ["Olivier Giroud", "Olivier Giroud"], ["Robin van Persie", "Robin van Persie"],
+      ["Jack Wilshere", "Jack Wilshere"], ["Laurent Koscielny", "Laurent Koscielny"],
+      ["Héctor Bellerín", "Héctor Bellerín"], ["Theo Walcott", "Theo Walcott"],
+      ["Andrey Arshavin", "Andrey Arshavin"], ["Tomáš Rosický", "Tomáš Rosický"],
+      ["Granit Xhaka", "Granit Xhaka"], ["Gabriel Jesus", "Gabriel Jesus"],
+      ["Leandro Trossard", "Leandro Trossard"], ["Ben White", "Ben White"],
+      ["Jurriën Timber", "Jurriën Timber"], ["Riccardo Calafiori", "Riccardo Calafiori"],
+      ["Mikel Merino", "Mikel Merino"], ["Ethan Nwaneri", "Ethan Nwaneri"],
+      ["Myles Lewis-Skelly", "Myles Lewis-Skelly"], ["Herbert Chapman", "Herbert Chapman"],
+      ["Emirates Stadium", "Emirates Stadium"], ["Highbury", "Arsenal Stadium"],
+      ["Wembley", "Wembley Stadium"], ["Anfield", "Anfield"],
+      ["Old Trafford", "Old Trafford"], ["Santiago Bernabéu", "Santiago Bernabéu Stadium"]
+    ];
+
+    const photoCache = {};
+
+    function detectPhotoTopic(item) {
+      if (item.t === "quien") return { label: item.ans, query: item.ans };
+      if (item.t === "frase" && item.author) return { label: item.author, query: item.author };
+
+      const text = `${item.title || ""} ${item.q || ""} ${item.body || ""} ${item.exp || ""}`;
+      for (const [label, wikiQuery] of TOPIC_KEYWORDS) {
+        if (text.includes(label)) return { label, query: wikiQuery };
+      }
+      return null;
+    }
+
+    async function fetchPhotoUrl(item) {
+      if (CUSTOM_DAY_PHOTOS[item.d]) {
+        return { url: CUSTOM_DAY_PHOTOS[item.d], caption: item.title || "Archivo Gunner" };
+      }
+      const topic = detectPhotoTopic(item);
+      if (!topic) return null;
+      if (photoCache[topic.query] !== undefined) return photoCache[topic.query];
+
+      try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic.query)}`);
+        if (!res.ok) {
+          photoCache[topic.query] = null;
+          return null;
+        }
+        const data = await res.json();
+        const url = data.thumbnail?.source ? data.thumbnail.source.replace(/\/\d+px-/, "/600px-") : null;
+        const result = url ? { url, caption: topic.label } : null;
+        photoCache[topic.query] = result;
+        return result;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function injectCardPhoto(item, renderIdx) {
+      const slot = document.getElementById("cardPhotoSlot");
+      if (!slot) return;
+      const photo = await fetchPhotoUrl(item);
+      if (!photo || renderIdx !== selectedIndex) return;
+      slot.innerHTML = `
+        <div class="card-photo-wrap">
+          <img src="${photo.url}" alt="${photo.caption}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <div class="card-photo-caption">📸 ${photo.caption}</div>
+        </div>
+      `;
     }
 
     function renderDailyCard() {
@@ -1067,6 +1251,8 @@
         <div class="cat-badge ${badgeClass}">${badgeIcon} ${item.tag}</div>
       `;
 
+      let shouldLoadPhoto = false;
+
       if (item.t === "trivia") {
         const chosen = state.triviaAnswers[item.iso];
         const answered = chosen !== undefined;
@@ -1087,8 +1273,10 @@
 
         let feedbackHTML = "";
         if (answered) {
+          shouldLoadPhoto = true;
           const isRight = chosen === item.ans;
           feedbackHTML = `
+            <div id="cardPhotoSlot"></div>
             <div class="feedback-box ${isRight ? "ok" : "ko"}">
               <strong>${isRight ? "⚽ ¡Golazo! Respuesta correcta (+10 pts)" : "🧤 ¡Al palo! La respuesta correcta era la " + letters[item.ans] + " (+3 pts)"}</strong><br/>
               ${item.exp}
@@ -1129,10 +1317,12 @@
             </div>
           `;
         } else {
+          shouldLoadPhoto = true;
           controlsHTML = `
             <div class="reveal-banner">
               <small>Identidad revelada · ${state.whoSolved[item.iso]}</small>
               <h3>${item.ans}</h3>
+              <div id="cardPhotoSlot"></div>
             </div>
           `;
         }
@@ -1143,8 +1333,10 @@
           ${controlsHTML}
         `;
       } else if (item.t === "frase") {
+        shouldLoadPhoto = true;
         innerHTML += `
           <h2 class="card-title">${item.title}</h2>
+          <div id="cardPhotoSlot"></div>
           <div class="quote-box">
             <div class="quote-text">«${item.quote}»</div>
             <div class="quote-author">— ${item.author}</div>
@@ -1158,8 +1350,10 @@
           </div>
         `;
       } else {
+        shouldLoadPhoto = true;
         innerHTML += `
           <h2 class="card-title">${item.title}</h2>
+          <div id="cardPhotoSlot"></div>
           <p class="card-body">${item.body}</p>
           <div class="card-actions">
             <button class="btn-primary ${isCompleted ? "done" : ""}" type="button" onclick="markDayDone()">
@@ -1171,6 +1365,9 @@
       }
 
       container.innerHTML = innerHTML;
+      if (shouldLoadPhoto) {
+        injectCardPhoto(item, selectedIndex);
+      }
     }
 
     function answerTrivia(optIndex) {
